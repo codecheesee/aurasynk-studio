@@ -83,7 +83,12 @@
         </div>
         <div class="player" id="player" role="group" aria-label="Room demo player">
           <button class="round-play" id="player-play" aria-label="Play room demo" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-          <div class="track-info"><strong id="track-title">Midnight Dance Beat</strong><span><span id="track-look">Concert look</span><span class="track-divider" aria-hidden="true"> / </span>Room preview</span></div>
+          <div class="track-info">
+            <strong id="track-title">Midnight Dance Beat</strong>
+            <span class="track-options"><select id="track-look" aria-label="Lighting look" disabled>
+              <option value="concert">Concert look</option><option value="chill">Chill look</option><option value="neon">Neon look</option><option value="natural">Natural look</option>
+            </select><span class="track-divider" aria-hidden="true">/</span><span class="track-context">Room preview</span></span>
+          </div>
           <div class="wave" id="wave">
             <div class="wave-track" aria-hidden="true"></div>
             <input type="range" min="0" max="12" step="0.1" value="0" id="scrub" aria-label="Demo playback position" aria-valuetext="0 of 12 seconds" disabled>

@@ -1,0 +1,64 @@
+name: Windows beta trial
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: Exact SHA-256 of the public v2.2.0-beta.1 portable ZIP
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    if: github.repository == 'codecheesee/aurasynk-studio' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Fetch and verify the published portable beta
+        shell: pwsh
+        env:
+          EXPECTED_SHA256: ${{ inputs.sha256 }}
+        run: |
+          if ($env:EXPECTED_SHA256 -cnotmatch '^[0-9A-Fa-f]{64}$') { throw 'Enter the complete ZIP SHA-256' }
+          $zip = Join-Path $env:RUNNER_TEMP 'AuraSynk-2.2.0-beta.1-windows-x64.zip'
+          $package = Join-Path $env:RUNNER_TEMP 'verified-beta'
+          Invoke-WebRequest 'https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta.1-windows-x64.zip' -OutFile $zip
+          $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash
+          if ($actual -ne $env:EXPECTED_SHA256) { throw 'Release ZIP SHA-256 mismatch' }
+          Expand-Archive -LiteralPath $zip -DestinationPath $package
+          $files = Get-ChildItem -LiteralPath $package -File -Force -Recurse
+          if ($files.Name -contains '.env' -or $files.Name -contains 'user_settings.json') { throw 'Expected a fresh, unconfigured package' }
+          $exe = @($files | Where-Object Name -eq 'AuraSynk.exe')
+          if ($exe.Count -ne 1) { throw 'Expected one desktop executable in the portable ZIP' }
+          "BETA_EXE=$($exe[0].FullName)" >> $env:GITHUB_ENV
+          Write-Output "Verified release ZIP $actual"
+
+      - name: Install Chromium for the loopback test
+        shell: pwsh
+        run: |
+          $tools = Join-Path $env:RUNNER_TEMP 'trial-tools'
+          npm.cmd install --prefix $tools --no-save --no-audit --no-fund --ignore-scripts playwright@1.65.2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & (Join-Path $tools 'node_modules/.bin/playwright.cmd') install chromium
+
+      - name: Exercise the packaged Windows studio
+        shell: pwsh
+        run: |
+          $env:NODE_PATH = Join-Path $env:RUNNER_TEMP 'trial-tools/node_modules'
+          node .github/tests/windows-trial.cjs
+
+      - name: Save Studio screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-beta-studio
+          path: ${{ runner.temp }}/beta-screenshots/
+          if-no-files-found: warn
+          retention-days: 14

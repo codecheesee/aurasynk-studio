@@ -85,8 +85,25 @@ async function checkTrial(browser, width, height) {
 
     const scrub = page.locator('#scrub');
     await scrub.press('Home');
-    for (let step = 0; step < 6; step++) await scrub.press('ArrowRight');
-    await page.waitForFunction(() => Math.abs(document.querySelector('#demo-audio').currentTime - 0.6) < 0.15);
+    await page.waitForFunction(() => {
+      const audio = document.querySelector('#demo-audio');
+      return !audio.seeking && audio.currentTime < 0.05 && document.querySelector('#scrub').valueAsNumber === 0;
+    }, undefined, { timeout: 8000 });
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowLeft']) {
+      const before = Number(await scrub.inputValue());
+      await scrub.press(key);
+      await page.waitForFunction(({ before, direction }) => {
+        const audio = document.querySelector('#demo-audio');
+        const position = document.querySelector('#scrub').valueAsNumber;
+        return audio.paused && !audio.seeking && (position - before) * direction > 0.01
+          && Math.abs(audio.currentTime - position) < 0.05;
+      }, { before, direction: key === 'ArrowRight' ? 1 : -1 }, { timeout: 8000 });
+    }
+    const pausedPosition = await page.locator('#demo-audio').evaluate(audio => audio.currentTime);
+    await page.locator('#track-look').selectOption('neon');
+    assert.equal(await page.locator('#track-title').innerText(), 'Cyber Arcade Run');
+    assert(await page.locator('#demo-audio').evaluate((audio, position) =>
+      audio.paused && Math.abs(audio.currentTime - position) < 0.05, pausedPosition));
     for (const look of looks) {
       const button = page.locator(`button[data-look="${look}"]`);
       await button.click();
@@ -111,6 +128,12 @@ async function checkTrial(browser, width, height) {
     assert.deepEqual(errors, [], `Console or asset errors at ${width}px`);
     console.log(`Passed ${width}px: playback, keyboard pause and seek, mute, four downloads, FAQ and Windows guide.`);
   } catch (error) {
+    const media = await page.locator('#demo-audio').evaluate(audio => ({
+      currentTime: audio.currentTime, scrub: document.querySelector('#scrub').valueAsNumber,
+      seeking: audio.seeking, paused: audio.paused, readyState: audio.readyState,
+      seekable: Array.from({ length: audio.seekable.length }, (_, i) => [audio.seekable.start(i), audio.seekable.end(i)])
+    }), undefined, { timeout: 1000 }).catch(() => null);
+    if (media) console.error('Playback state', media);
     await page.screenshot({ path: path.join(evidence, `failure-${width}.png`) }).catch(() => {});
     throw error;
   } finally {
@@ -120,7 +143,7 @@ async function checkTrial(browser, width, height) {
 
 async function main() {
   await fs.mkdir(evidence, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: process.env.TRIAL_CHROME_CHANNEL });
   try {
     for (const [width, height] of [[1440, 900], [390, 844], [320, 740]]) {
       await checkTrial(browser, width, height);

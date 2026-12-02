@@ -6,6 +6,6 @@ Choose **Save Moment** under a Look to download its recipe. In AuraSynk for Wind
 
 ## Run the browser trial locally
 
-From a checkout of this public repository, run `python -m http.server 8000 --bind 127.0.0.1` and open [the local trial](http://127.0.0.1:8000/). The room, demo music, fonts, and all four recipes are included. You can download the recipes even with JavaScript disabled.
+From a checkout of this public repository, run `npx --yes http-server@14.1.1 . -a 127.0.0.1 -p 8000 -c-1` and open [the local trial](http://127.0.0.1:8000/). The room, demo music, fonts, and all four recipes are included. You can download the recipes even with JavaScript disabled.
 
 The project site has no account system or application analytics. GitHub hosts the site and handles its HTTP requests. Reports submitted through Issues are public. [Share trial feedback](https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml)

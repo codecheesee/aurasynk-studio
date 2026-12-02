@@ -8,6 +8,7 @@
   const playerPlay = document.getElementById("player-play");
   const sound = document.getElementById("sound");
   const scrub = document.getElementById("scrub");
+  const lookPicker = document.getElementById("track-look");
   const wave = document.getElementById("wave");
   const elapsed = document.getElementById("elapsed");
   const status = document.getElementById("player-status");
@@ -98,14 +99,20 @@
     });
   }
 
-  function choose(choice) {
+  function choose(choice, updateUrl = false) {
     selected = choice.dataset.look;
     hero.dataset.look = selected;
     document.getElementById("track-title").textContent = choice.querySelector(".look-desc").textContent;
-    document.getElementById("track-look").textContent = choice.querySelector(".look-name").textContent + " look";
+    lookPicker.value = selected;
     choices.forEach(button => button.setAttribute("aria-pressed", String(button === choice)));
     previousFrame = -1;
     showPosition();
+    if (updateUrl && (location.protocol === "http:" || location.protocol === "https:")) {
+      const url = new URL(location.href);
+      url.searchParams.set("look", selected);
+      url.hash = "demo";
+      window.history.replaceState(null, "", url);
+    }
   }
 
   function seek(seconds) {
@@ -129,18 +136,18 @@
   for (const choice of choices) {
     choice.disabled = false;
     choice.addEventListener("click", () => {
-      choose(choice);
-      if (location.protocol === "http:" || location.protocol === "https:") {
-        const url = new URL(location.href);
-        url.searchParams.set("look", selected);
-        url.hash = "demo";
-        window.history.replaceState(null, "", url);
-      }
+      choose(choice, true);
       if (audio.paused || audio.ended) start();
       document.getElementById("player").scrollIntoView({block: "end", behavior: reducedMotion.matches ? "instant" : "smooth"});
       playerPlay.focus({preventScroll: true});
     });
   }
+
+  lookPicker.disabled = false;
+  lookPicker.addEventListener("change", () => {
+    const choice = choices.find(button => button.dataset.look === lookPicker.value);
+    if (choice) choose(choice, true);
+  });
 
   scrub.disabled = false;
   scrub.addEventListener("input", () => seek(scrub.valueAsNumber));
