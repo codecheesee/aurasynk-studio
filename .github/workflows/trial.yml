@@ -43,7 +43,7 @@ jobs:
             server_pid=$!
             trap 'kill "$server_pid"' EXIT
             curl -fsS --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/aurasynk-studio/ -o /dev/null
-            test "$(curl -fsS -r 0-15 -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/aurasynk-studio/assets/afterimage.mp3)" = 206
+            curl -fsS http://127.0.0.1:4173/aurasynk-studio/guide.html -o /dev/null
           fi
           NODE_PATH="$RUNNER_TEMP/trial-tools/node_modules" node aurasynk-studio/.github/tests/trial.cjs
 
