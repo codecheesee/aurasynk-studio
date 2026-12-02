@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AuraSynk Windows Guide · Sync Smart Bulbs to Spotify, YouTube &amp; Offline Audio</title>
-  <meta name="description" content="Download AuraSynk for Windows 11 and sync affordable Tuya 3.3 RGB smart bulbs to Spotify, YouTube, games, and offline audio with zero microphone lag.">
+  <title>AuraSynk Setup Guide · 30-Second Smart Life QR &amp; 1-Song Bulb Trial</title>
+  <meta name="description" content="Step-by-step setup guide for AuraSynk Trial (18.1 MB single-file Windows client): pair Tuya / Smart Life RGB bulbs via QR code in 30 seconds and run your 1-song live trial.">
   <link rel="canonical" href="https://codecheesee.github.io/aurasynk-studio/guide.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="AuraSynk Windows Setup Guide">
-  <meta property="og:description" content="Sync Tuya 3.3 RGB smart bulbs and your screen to Spotify, YouTube, and offline audio in real time on Windows 11.">
+  <meta property="og:title" content="AuraSynk 30-Second Bulb Setup &amp; Trial Guide">
+  <meta property="og:description" content="Download AuraSynk-Try.exe (18.1 MB), scan Smart Life QR, flash-test your bulbs, and run your free 1-song showcase.">
   <meta property="og:url" content="https://codecheesee.github.io/aurasynk-studio/guide.html">
   <meta property="og:image" content="https://codecheesee.github.io/aurasynk-studio/assets/social-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,17 +18,69 @@
 </head>
 <body class="field-guide">
   <a href="#content" class="guide-skip">Skip to guide</a>
-  <header class="guide-nav guide-width"><a class="brand" href="./"><img src="assets/mark.svg" width="31" height="31" alt="">AuraSynk</a><a class="guide-back" href="./">Back to the room <span aria-hidden="true">↗</span></a></header>
+  <header class="guide-nav guide-width"><a class="brand" href="./"><img src="assets/mark.svg" width="31" height="31" alt="">AuraSynk</a><a class="guide-back" href="./">Back to home <span aria-hidden="true">↗</span></a></header>
   <main id="content" class="guide-width">
-    <div class="guide-head"><p class="guide-kicker">Windows setup guide</p><h1>Sync your bulbs<br><em>to any Windows audio.</em></h1><p class="guide-deck">Play Spotify, YouTube, games, or offline MP3/FLAC files on Windows 11 and watch affordable Tuya 3.3 RGB smart bulbs react in real time — with zero microphone lag and no hub.</p><a class="guide-download" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta.1-windows-x64.zip">Download the Windows beta <span aria-hidden="true">↓</span></a><small class="guide-build">Windows 11 x64 · 83.6 MB ZIP · Unsigned beta 1 (v2.2.0-beta.1)</small></div>
+    <div class="guide-head">
+      <p class="guide-kicker">Easy 30-second setup guide</p>
+      <h1>Connect your bulbs.<br><em>Drop the first song.</em></h1>
+      <p class="guide-deck">No ZIP extraction, no Tuya Developer account, and no bridge needed. Download one tiny 18.1 MB file, scan a QR code inside Smart Life, and watch your real bulbs light up.</p>
+      <a class="guide-download" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-Try.exe">Download AuraSynk-Try.exe (1-Song Trial) <span aria-hidden="true">↓</span></a>
+      <small class="guide-build">Windows 11 x64 · 18.1 MB Single EXE · Zero install (v2.2.0-beta.1)</small>
+    </div>
+
     <div class="guide-layout">
-      <nav aria-label="Guide sections" class="guide-contents"><a href="#room">Live browser demo</a><a href="#windows">Windows installation</a><a href="#fixtures">Spotify, YouTube &amp; bulbs</a><a href="#library">Saved presets</a><a href="#help">Troubleshooting</a></nav>
+      <nav aria-label="Guide sections" class="guide-contents">
+        <a href="#windows">1. Download &amp; launch</a>
+        <a href="#google">2. Google verification</a>
+        <a href="#fixtures">3. 30s Smart Life QR</a>
+        <a href="#upgrade">4. Upgrade to Full Studio</a>
+        <a href="#help">Troubleshooting</a>
+      </nav>
       <div class="guide-copy">
-        <section id="room"><h2>Test the engine in your browser</h2><p>Open the interactive listening room on any phone or computer and press Play. Switch between Concert, Chill, Neon, and Natural to hear how AuraSynk separates room wash, sub-bass punch, and snare/hi-hat accents in real time.</p><p>The browser preview runs on a built-in track without microphone access, accounts, or smart bulbs. When you install the Windows app, that exact engine reacts to anything playing on your PC.</p><a class="guide-action" href="./">Open the live room demo <span aria-hidden="true">↗</span></a></section>
-        <section id="windows"><h2>Windows edition</h2><p>AuraSynk for Windows captures system audio directly through WASAPI loopback (&lt;10 ms) — so Spotify, YouTube, Apple Music, games, DJ apps, and offline media players all drive your room lights cleanly, even while listening on headphones.</p><div class="guide-callout"><h3>Install the portable beta</h3><p>Use Windows 11 x64 with Microsoft Edge WebView2 Evergreen. Verify the ZIP against the SHA-256 in the release notes, choose <strong>Extract All</strong>, then run <strong>AuraSynk.exe</strong> inside its folder (keep the adjacent <code>_internal</code> folder). Use <strong>Exit</strong> in the system tray to quit.</p><p>This beta is unsigned. If your Windows policy blocks unsigned apps, you can still explore the live browser demo above.</p><a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">Release notes, SHA-256 checksum and prerequisites <span aria-hidden="true">↗</span></a></div></section>
-        <section id="fixtures"><h2>Connect Spotify, YouTube, offline audio &amp; bulbs</h2><p><strong>1. Audio source (any app or file):</strong> Open <strong>Settings → Audio</strong> and pick the Windows playback device you use for Spotify, YouTube, or offline players (speakers or headphones). Press Start on Home — AuraSynk reads your digital audio stream directly with zero microphone pickup.</p><p><strong>2. Smart bulbs (no hub required):</strong> AuraSynk works with compatible <strong>Tuya Local 3.3 RGB+CCT</strong> Wi-Fi bulbs (color-control datapoints 20–24, found in many Wipro, Halonix, and Tuya RGB bulbs). Put your PC and bulbs on the same local Wi-Fi, open <strong>Lights</strong>, and enter your bulb’s local IP, device ID, and local key. Credentials stay strictly on your PC.</p><p><strong>Why AuraSynk vs. alternatives:</strong> Unlike Philips Hue Sync (which requires pricey proprietary bulbs and a bridge) or SignalRGB (which charges $49.99/year for audio visualizers), AuraSynk gives you free local Tuya 3.3 bulb sync and smooth Oklch color math with zero subscription.</p></section>
-        <section id="library"><h2>Save and recall lighting presets</h2><ol><li>In the browser room, download any starter preset (<code>.aurasynk.json</code>) or create your own Look in the Windows app.</li><li>In Windows Studio, open <strong>Looks → Import Moment</strong>, select the <code>.aurasynk.json</code> file, and click <strong>Save to library</strong>.</li><li>Next time you launch Spotify, YouTube, or a stream, reopen it under <strong>Saved Moments on this PC</strong> and click <strong>Apply Look to Room</strong> to lock your bulbs to that vibe immediately.</li></ol></section>
-        <section id="help"><h2>Troubleshooting</h2><details><summary>Does AuraSynk work with Spotify, YouTube, and offline MP3/FLAC files?</summary><p>Yes. Any audio playing through your selected Windows output device — Spotify, YouTube in Chrome/Edge, Apple Music, VLC, games, or local audio files — automatically drives your lights.</p></details><details><summary>I have a phone and no smart bulbs yet. What works?</summary><p>The browser room demo and preset downloads work on any phone or laptop. Real-time system-audio capture and local Tuya bulb sync run in the Windows desktop app (which also includes an on-screen visualizer if you have no bulbs yet).</p></details><details><summary>The preview moves, but my bulbs don’t react to Spotify or YouTube.</summary><p>Make sure you started sync from the <strong>Home</strong> tab (not just a preset preview), check that your Tuya 3.3 bulb is enabled on the <strong>Lights</strong> tab, and verify that <strong>Settings → Audio</strong> matches the exact Windows speaker/headphone output currently playing Spotify or YouTube.</p></details><p class="guide-support"><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Share trial feedback on GitHub ↗</a><br><small>Feedback is public. Leave out local keys, device IDs and personal details.</small></p></section>
+        <section id="windows">
+          <h2>1. Download &amp; launch the 18.1 MB client</h2>
+          <p>Download <strong>AuraSynk-Try.exe</strong> from the button above and double-click it directly—there is no installer and no ZIP folder to extract.</p>
+          <div class="guide-callout">
+            <h3>First launch tip (unsigned beta)</h3>
+            <p>Because this beta `.exe` does not yet carry an EV/OV Authenticode certificate, Windows SmartScreen may ask before opening. Verify the SHA-256 checksum on the <a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">release page</a>, click <strong>More info → Run anyway</strong>, and ensure Microsoft Edge WebView2 is present (built into Windows 11).</p>
+          </div>
+        </section>
+
+        <section id="google">
+          <h2>2. Sign in once with Google</h2>
+          <p>To give everyone a genuine hardware trial without abusing free server choreography, each person gets <strong>one 44-second flagship showcase song</strong> verified across Google account, Windows PC ID, and smart bulb ID.</p>
+          <p>Click <strong>Sign in with Google</strong> in Step 1 of the app—your default browser opens briefly and brings you right back.</p>
+        </section>
+
+        <section id="fixtures">
+          <h2>3. Pair Tuya / Smart Life bulbs in 30 seconds (QR scan)</h2>
+          <ol>
+            <li>Make sure your smart bulbs (Wipro, Halonix, or any Tuya / Smart Life Wi-Fi RGB bulb) are turned on and connected to the <strong>same 2.4 GHz Wi-Fi network</strong> as your Windows PC.</li>
+            <li>On your phone, open the <strong>Smart Life</strong> or <strong>Tuya Smart</strong> app and go to:<br><strong>Me (bottom right) → ⚙️ Settings (top right) → Account and Security → User Code</strong>.</li>
+            <li>Copy that short <strong>User Code</strong> into Step 2 inside AuraSynk Trial and click <strong>Show QR code</strong>.</li>
+            <li>On your phone app Home tab, tap <strong>+ (top right) → Scan</strong>, point at the QR code on your monitor, and tap <strong>Confirm</strong>.</li>
+            <li>AuraSynk automatically imports your bulb keys and scans Wi-Fi for IP addresses. Click <strong>Flash Test Bulb</strong> (completely free—does not consume your trial!) to confirm your bulb blinks Cyan → Magenta, then hit <strong>Play 1-Song Bulb Trial</strong>.</li>
+          </ol>
+        </section>
+
+        <section id="upgrade">
+          <h2>4. Loved the drop? Unlock Unlimited Full Studio</h2>
+          <p>After your showcase finishes, upgrade once—no monthly fees—to unlock unlimited <strong>Spotify, YouTube, Netflix, games &amp; offline MP3/FLAC sync</strong> in the full <strong>AuraSynk Studio</strong> desktop app (<a href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta.1-windows-x64.zip">83.6 MB Studio ZIP</a>):</p>
+          <ul>
+            <li><strong>Creator Pass:</strong> ₹299 (India) / $4.99 (Global) — 2 PCs, Creator Scene Pack + 10k Cloud frames.</li>
+            <li><strong>Pro Lifetime Pass:</strong> ₹799 (India) / $12.99 (Global) — 3 PCs, all future Scene Packs + Full Studio.</li>
+            <li><strong>Guided Setup:</strong> ₹999 (India) / $19.00 (Global) — Pro Lifetime + 1-on-1 live bulb pairing session.</li>
+          </ul>
+          <a class="guide-action" href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">View full downloads &amp; SHA-256 checksums <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section id="help">
+          <h2>Troubleshooting</h2>
+          <details><summary>My phone scanned the QR code, why wasn’t the local IP found automatically?</summary><p>Your PC and bulb may be on different Wi-Fi bands/guest networks (for example PC on Ethernet/5 GHz guest VLAN and bulb on 2.4 GHz), or router AP isolation is enabled. Click <strong>Scan Wi-Fi</strong> or type your bulb’s IPv4 address under the <strong>Manual ID / IP / Key</strong> tab.</p></details>
+          <details><summary>Will clicking Flash Test use up my 1 free song?</summary><p>Never. Flash Test only tests local Wi-Fi reachability and color response. Also, if your bulb fails the Wi-Fi connection check when you click Play, AuraSynk aborts <strong>before</strong> counting your trial.</p></details>
+          <details><summary>Where do my Smart Life local keys go?</summary><p>They stay strictly in memory on your Windows PC. External servers only see an irreversible one-way SHA-256 hash of the bulb ID to enforce the 1-trial limit.</p></details>
+          <p class="guide-support"><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Share trial feedback on GitHub ↗</a><br><small>Feedback is public. Never include local keys, device IDs, or personal info.</small></p>
+        </section>
       </div>
     </div>
   </main>
