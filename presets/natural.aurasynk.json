@@ -1,0 +1,14 @@
+{
+  "checksum": "a64f6f395c543512425be15fbd9732e97a6d424bb646cea6f6aae9b955f5f11d",
+  "created_at_utc": "2026-12-02T00:00:00+00:00",
+  "creative_settings": {
+    "brightness_ceiling": 800,
+    "palette_id": "deep_ocean"
+  },
+  "intensity": "soft",
+  "label": "Warm Sunset Living",
+  "look_id": "natural",
+  "recipe_version": 1,
+  "remix_parent": null,
+  "schema_version": 1
+}

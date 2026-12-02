@@ -1,0 +1,31 @@
+name: Browser trial feedback
+description: Tell us which Moment you tried and how you would use it.
+title: "Room trial feedback"
+body:
+  - type: markdown
+    attributes:
+      value: "Feedback appears in a public GitHub issue. Please leave out contact details, device IDs, local keys, and screenshots containing settings."
+  - type: dropdown
+    id: moment
+    attributes:
+      label: Which Moment did you try?
+      options:
+        - Lofi Study Session
+        - Midnight Dance Beat
+        - Cyber Arcade Run
+        - Warm Sunset Living
+        - I could not start the demo
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What happened when you tried it?
+      description: A scene you would use again, a confusing step, or a feature you needed.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Where would you use a saved lighting scene?
+      description: Optional. For example, a stream intro, a listening room, or a writing session.

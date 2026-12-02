@@ -1,0 +1,51 @@
+name: Public trial
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Test the published GitHub Pages site
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the public site
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: aurasynk-studio
+          persist-credentials: false
+
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/trial-tools" --no-save --no-audit --no-fund --ignore-scripts playwright@1.65.2
+          "$RUNNER_TEMP/trial-tools/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Exercise the public trial
+        env:
+          LIVE_SITE: ${{ inputs.live && 'https://codecheesee.github.io/aurasynk-studio/' || '' }}
+        run: |
+          if [[ -z "$LIVE_SITE" ]]; then
+            python3 -m http.server 4173 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/trial-http.log" 2>&1 &
+            trap 'kill "$server_pid"' EXIT
+            server_pid=$!
+            curl -fsS --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/aurasynk-studio/ -o /dev/null
+          fi
+          NODE_PATH="$RUNNER_TEMP/trial-tools/node_modules" node aurasynk-studio/.github/tests/trial.cjs
+
+      - name: Save trial screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-trial-screenshots
+          path: ${{ runner.temp }}/trial-screenshots/
+          if-no-files-found: warn
+          retention-days: 14

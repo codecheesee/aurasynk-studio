@@ -1,0 +1,11 @@
+# AuraSynk Studio
+
+Play a 12-second track in a virtual listening room. Switch between Concert, Chill, Neon and Natural to hear the same passage and see how each Look changes the lighting. Its three lighting channels use the output of the Windows studio’s Moment renderer. [Try the room](https://codecheesee.github.io/aurasynk-studio/)
+
+Choose **Save Moment** under a Look to download its recipe. In AuraSynk for Windows, open **Looks → Import Moment → Save to library**. On-screen previews work without bulbs. To sync your own music to a room, the Windows app uses a local connection to a compatible Tuya Local 3.3 RGB fixture. [Windows setup and fixture guide](https://codecheesee.github.io/aurasynk-studio/guide.html)
+
+## Run the browser trial locally
+
+From a checkout of this public repository, run `python -m http.server 8000 --bind 127.0.0.1` and open [the local trial](http://127.0.0.1:8000/). The room, demo music, fonts, and all four recipes are included. You can download the recipes even with JavaScript disabled.
+
+The project site has no account system or application analytics. GitHub hosts the site and handles its HTTP requests. Reports submitted through Issues are public. [Share trial feedback](https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml)

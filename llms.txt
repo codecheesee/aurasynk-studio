@@ -1,0 +1,16 @@
+# AuraSynk Studio
+
+> AuraSynk is a local-first music lighting studio for Windows. The free browser room shows how four lighting recipes respond to the same 12-second musical fixture. It works without installing software, connecting lights, creating an account or sharing audio.
+
+## Project
+
+- [Interactive room and free Moments](https://codecheesee.github.io/aurasynk-studio/): Play the sample, compare Looks, and download the recipe for the look you like.
+- [Windows and fixture guide](https://codecheesee.github.io/aurasynk-studio/guide.html): Desktop availability, how to import and save Moments, Windows audio output, and supported local Tuya RGB fixtures.
+- [Project and feedback](https://github.com/codecheesee/aurasynk-studio): Public home for the browser demo, visitor documentation and feedback.
+
+## Free starter recipes
+
+- [Lofi Study Session](https://codecheesee.github.io/aurasynk-studio/presets/chill.aurasynk.json)
+- [Midnight Dance Beat](https://codecheesee.github.io/aurasynk-studio/presets/concert.aurasynk.json)
+- [Cyber Arcade Run](https://codecheesee.github.io/aurasynk-studio/presets/neon.aurasynk.json)
+- [Warm Sunset Living](https://codecheesee.github.io/aurasynk-studio/presets/natural.aurasynk.json)

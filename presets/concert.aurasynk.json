@@ -1,0 +1,14 @@
+{
+  "checksum": "9d49504407d53fb8f41b0cf27d8abe7db6db2fda573e3471edb3c77d253b75a7",
+  "created_at_utc": "2026-12-02T00:00:00+00:00",
+  "creative_settings": {
+    "brightness_ceiling": 1000,
+    "palette_id": "club_neon"
+  },
+  "intensity": "balanced",
+  "label": "Midnight Dance Beat",
+  "look_id": "concert",
+  "recipe_version": 1,
+  "remix_parent": null,
+  "schema_version": 1
+}

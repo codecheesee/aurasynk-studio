@@ -1,0 +1,14 @@
+{
+  "checksum": "91f6d0468f2ee626205e80636f28b1fcba9085aa7b6219c35ad94fc6224aacdf",
+  "created_at_utc": "2026-12-02T00:00:00+00:00",
+  "creative_settings": {
+    "brightness_ceiling": 950,
+    "palette_id": "club_neon"
+  },
+  "intensity": "balanced",
+  "label": "Cyber Arcade Run",
+  "look_id": "neon",
+  "recipe_version": 1,
+  "remix_parent": null,
+  "schema_version": 1
+}

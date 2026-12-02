@@ -1,0 +1,14 @@
+{
+  "checksum": "1c2a2c5a82a1850897c4016d8ae9b3ff74235d2631f0bb4bddbf2c1c81dce83e",
+  "created_at_utc": "2026-12-02T00:00:00+00:00",
+  "creative_settings": {
+    "brightness_ceiling": 700,
+    "palette_id": "chill_lofi"
+  },
+  "intensity": "soft",
+  "label": "Lofi Study Session",
+  "look_id": "chill",
+  "recipe_version": 1,
+  "remix_parent": null,
+  "schema_version": 1
+}
