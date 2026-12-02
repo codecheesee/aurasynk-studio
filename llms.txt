@@ -8,6 +8,8 @@
 - [Windows and fixture guide](https://codecheesee.github.io/aurasynk-studio/guide.html): Desktop availability, how to import and save Moments, Windows audio output, and supported local Tuya RGB fixtures.
 - [Project and feedback](https://github.com/codecheesee/aurasynk-studio): Public home for the browser demo, visitor documentation and feedback.
 
+- [Windows beta 1 release](https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1): Unsigned Windows 11 x64 portable Community Edition 2.2.0-beta.1. Includes a local Saved Moments library and release checksums.
+
 ## Free starter recipes
 
 - [Lofi Study Session](https://codecheesee.github.io/aurasynk-studio/presets/chill.aurasynk.json)

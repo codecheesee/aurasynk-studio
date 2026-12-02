@@ -29,6 +29,9 @@
 .guide-copy ol { padding-inline-start: 1.35rem; }
 .guide-copy li { padding-inline-start: .3rem; margin: 12px 0; }
 .guide-action { display: inline-block; padding: 12px 0; font-weight: 650; }
+.field-guide .guide-download { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; padding: 12px 20px; border-radius: 24px; font-weight: 650; color: #22152d; background: #d6b9fa; text-decoration: none; }
+.field-guide .guide-download:hover { background: #ead7ff; }
+.guide-build { display: block; margin-top: 8px; color: #c9c6cb; }
 .guide-callout { padding: 24px; margin-top: 22px; background: #212023; border-left: 3px solid #bba3db; border-radius: 0 9px 9px 0; }
 .guide-copy details { padding: 16px 0; border-bottom: 1px solid #36343b; }
 .guide-copy summary { cursor: pointer; font-weight: 550; }

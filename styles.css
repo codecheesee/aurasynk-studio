@@ -230,6 +230,8 @@ h2 > span { color: var(--accent); }
   .room-wash, .room-bass, .room-accent { display: none; }
 }
 
+.studio-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 22px; }
+.studio-links > a:last-child { color: var(--muted); font-size: .9rem; text-underline-offset: 4px; }
 @media (forced-colors: active) {
   .wave input { opacity: 1; }
   .wave-track { display: none; }
