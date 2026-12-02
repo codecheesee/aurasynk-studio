@@ -1,18 +1,17 @@
 # AuraSynk Studio
 
-> AuraSynk is a local-first music lighting studio for Windows. The free browser room shows how four lighting recipes respond to the same 12-second musical fixture. It works without installing software, connecting lights, creating an account or sharing audio.
+> AuraSynk is a free, local-first music-to-light studio for Windows 11. It captures any Windows system audio in real time (<10 ms WASAPI loopback) — Spotify, YouTube, Apple Music, games, and offline audio files — and syncs compatible Tuya Local 3.3 RGB smart bulbs and on-screen lighting with zero microphone lag and no hub required.
 
 ## Project
 
-- [Interactive room and free Moments](https://codecheesee.github.io/aurasynk-studio/): Play the sample, compare Looks, and download the recipe for the look you like.
-- [Windows and fixture guide](https://codecheesee.github.io/aurasynk-studio/guide.html): Desktop availability, how to import and save Moments, Windows audio output, and supported local Tuya RGB fixtures.
-- [Project and feedback](https://github.com/codecheesee/aurasynk-studio): Public home for the browser demo, visitor documentation and feedback.
+- [Live room demo & preset downloads](https://codecheesee.github.io/aurasynk-studio/): Hear how AuraSynk turns bass, vocals, and beats into reactive room lighting across four styles (Concert, Chill, Neon, Natural), then download presets for Windows.
+- [Windows setup & Spotify/YouTube/bulb guide](https://codecheesee.github.io/aurasynk-studio/guide.html): How to install the portable Windows beta, connect Spotify/YouTube/offline audio via WASAPI loopback, and pair compatible Tuya Local 3.3 RGB smart bulbs.
+- [Windows beta 1 release (v2.2.0-beta.1)](https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1): Unsigned Windows 11 x64 portable Community Edition with SHA-256 checksums.
+- [Project and feedback](https://github.com/codecheesee/aurasynk-studio): Public home for the browser demo, documentation, and user feedback.
 
-- [Windows beta 1 release](https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1): Unsigned Windows 11 x64 portable Community Edition 2.2.0-beta.1. Includes a local Saved Moments library and release checksums.
+## Free starter presets
 
-## Free starter recipes
-
-- [Lofi Study Session](https://codecheesee.github.io/aurasynk-studio/presets/chill.aurasynk.json)
-- [Midnight Dance Beat](https://codecheesee.github.io/aurasynk-studio/presets/concert.aurasynk.json)
-- [Cyber Arcade Run](https://codecheesee.github.io/aurasynk-studio/presets/neon.aurasynk.json)
-- [Warm Sunset Living](https://codecheesee.github.io/aurasynk-studio/presets/natural.aurasynk.json)
+- [Lofi Study Session (Chill)](https://codecheesee.github.io/aurasynk-studio/presets/chill.aurasynk.json)
+- [Midnight Dance Beat (Concert)](https://codecheesee.github.io/aurasynk-studio/presets/concert.aurasynk.json)
+- [Cyber Arcade Run (Neon)](https://codecheesee.github.io/aurasynk-studio/presets/neon.aurasynk.json)
+- [Warm Sunset Living (Natural)](https://codecheesee.github.io/aurasynk-studio/presets/natural.aurasynk.json)
