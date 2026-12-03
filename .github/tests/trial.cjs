@@ -64,7 +64,7 @@ async function checkSite(browser, width, height) {
     const trialBtn = page.locator('#download-trial');
     assert(await trialBtn.isVisible(), 'Trial download CTA must be visible');
     const href = await trialBtn.getAttribute('href');
-    assert(href && href.endsWith('AuraSynk-2.2.0-beta.1-windows-x64.zip'), 'Trial Studio download must link to Studio ZIP');
+    assert(href && href.endsWith('AuraSynk-2.2.0-beta-Setup.exe'), 'Trial Studio download must link to Zero-ZIP Studio Installer');
     const quickHref = await page.locator('#download-quick-trial').getAttribute('href');
     assert(quickHref && quickHref.endsWith('AuraSynk-Try.exe'), 'Quick showcase link must point to AuraSynk-Try.exe');
 
@@ -86,6 +86,10 @@ async function checkSite(browser, width, height) {
     assert(await page.locator('#fixtures').isVisible());
     assert(await page.locator('#upgrade').isVisible());
     await page.screenshot({ path: path.join(evidence, `guide-${width}.png`), fullPage: true });
+    assert.equal((await page.goto(new URL('terms.html', base).href)).status(), 200);
+    await checkLayout(page);
+    assert(await page.locator('#safety h2').isVisible());
+    assert(await page.locator('#multi-pc h2').isVisible());
     assert.deepEqual(errors, [], `Console or asset errors at ${width}px`);
     console.log(`Passed ${width}px: 1-song trial hero, pricing, four preset downloads, FAQ and QR setup guide.`);
   } catch (error) {

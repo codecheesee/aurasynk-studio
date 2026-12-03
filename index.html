@@ -35,7 +35,7 @@
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 11 x64",
     "softwareVersion": "2.2.0-beta.1",
-    "downloadUrl": "https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta.1-windows-x64.zip",
+    "downloadUrl": "https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta-Setup.exe",
     "description": "Windows 11 real-time music-to-light Studio for Tuya / Smart Life RGB bulbs with 30-second QR pairing, 4 perceptual Oklch Looks, and 3 hours of free active music-sync trial before unlocking unlimited access.",
     "featureList": ["3 hours of active music-sync playback trial per verified user, PC & bulb", "30-second Smart Life / Tuya Smart QR bulb pairing right inside Studio", "Direct <10 ms WASAPI loopback for Spotify, YouTube, games & offline audio", "Built-in 44-second 128 BPM Drop Showcase when testing without music", "Oklab/Oklch zero-white-bleed color math"],
     "image": "https://codecheesee.github.io/aurasynk-studio/assets/social-card.jpg",
@@ -74,7 +74,7 @@
           <h1 id="hero-title">Light your room<br><em>to the beat.</em></h1>
           <p>Download AuraSynk Studio for Windows, scan your Smart Life QR in 30 seconds, and enjoy <strong>3 free active hours</strong> syncing Spotify, YouTube, games &amp; our 128 BPM Drop Showcase directly to your Tuya smart bulbs.</p>
           <div class="hero-actions">
-            <a class="primary" id="download-trial" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta.1-windows-x64.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download 3-Hour Studio Trial</span></a>
+            <a class="primary" id="download-trial" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download 3-Hour Studio Installer (.exe)</span></a>
             <a class="text-link hero-link" id="download-quick-trial" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-Try.exe">Quick 1-file Showcase (.exe) <svg class="icon" aria-hidden="true"><use href="#i-down-right"/></svg></a>
           </div>
         </div>
@@ -111,12 +111,12 @@
             <li>Built-in 44s 128 BPM <em>Midnight Signal</em> Drop Showcase</li>
             <li>Locks automatically after 3h active playback</li>
           </ul>
-          <a class="price-btn" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta.1-windows-x64.zip">Download 3h Studio Trial</a>
+          <a class="price-btn" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta-Setup.exe">Download Studio Installer (.exe)</a>
         </article>
         <article class="price-card featured">
           <span class="price-tier">Creator Pass · Best Starter</span>
           <strong class="price-amt">₹299 / $4.99</strong>
-          <p class="price-sub">One-time · Activate up to 2 PCs</p>
+          <p class="price-sub">One-time · Up to 2 household PCs</p>
           <ul>
             <li>Unlocks Full AuraSynk Studio for Windows 11</li>
             <li>Unlimited Spotify, YouTube, games &amp; local audio (&lt;10 ms)</li>
@@ -128,9 +128,9 @@
         <article class="price-card">
           <span class="price-tier">Pro Lifetime · Full Unlimited</span>
           <strong class="price-amt">₹799 / $12.99</strong>
-          <p class="price-sub">One-time · 3 PCs · 4× cheaper than SignalRGB Pro/yr</p>
+          <p class="price-sub">One-time · Up to 3 household PCs · Shared home bulbs</p>
           <ul>
-            <li>Everything in Creator Pass across 3 Windows PCs</li>
+            <li>1 household license key active on up to 3 Windows PCs</li>
             <li>All current &amp; future Scene Packs unlocked forever</li>
             <li>50,000 Cloud Choreography frames + priority tuning</li>
             <li>Guided 1-on-1 Bulb Setup option available (₹999 / $19)</li>
@@ -187,13 +187,14 @@
         <details><summary>How hard is it to connect Tuya / Smart Life bulbs?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Super easy—takes ~30 seconds. Open Smart Life / Tuya Smart on your phone → Me → Settings → Account and Security → User Code, enter it in AuraSynk Lights → Add Light → Quick Smart Life QR, scan on screen, and bulbs pair automatically without the Tuya Developer portal.</p></details>
         <details><summary>How is the 3-hour trial enforced? Do paused breaks burn time?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Paused breaks and flash tests never consume time. Your active sync seconds are metered across your Google account, Windows PC ID, and Tuya bulb ID on our Cloudflare edge server, plus local DPAPI protection. When 3 hours reach 0s, bulb sync pauses until you activate a license.</p></details>
         <details><summary>What happens after the 3-hour trial finishes?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>You can purchase an affordable one-time pass (Creator Pass ₹299 / $4.99 or Pro Lifetime ₹799 / $12.99), retrieve your AURA-LIC-V1 key instantly on the Claim Portal, and unlock unlimited Spotify, YouTube, game, and offline audio sync forever.</p></details>
+        <details><summary>How does a 3-PC Pro license work across computers in the same home?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>A 3-PC license belongs to one purchaser/household (not 3 separate reseller accounts) and lets you activate the same <code>AURA-LIC-V1</code> key on up to 3 Windows PCs—for example a desk rig, laptop, and living-room PC. Physical Tuya bulbs only allow one TCP socket at a time, so clicking <strong>Stop sync</strong> on PC #1 cleanly releases the bulb socket so PC #2 can click <strong>Start sync</strong> and control the exact same lights immediately.</p></details>
         <details><summary>How does AuraSynk compare to Philips Hue Sync or SignalRGB?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Philips Hue Sync needs $150–$350+ hardware + a bridge, and SignalRGB Pro costs $49.99/year. AuraSynk runs directly over Wi-Fi on affordable Tuya bulbs for a tiny one-time pass starting at ₹299 / $4.99.</p></details>
       </div>
     </section>
   </main>
   <footer class="wrap site-footer">
     <a class="brand" href="./" aria-label="AuraSynk home"><img src="./assets/mark.svg" alt="" width="23" height="23">AuraSynk</a>
-    <nav aria-label="Footer"><a href="./guide.html">Setup guide</a><a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">Releases</a><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Feedback</a><a href="https://github.com/codecheesee/aurasynk-studio">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="./guide.html">Setup guide</a><a href="./terms.html">Terms &amp; Privacy</a><a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">Releases</a><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Feedback</a><a href="https://github.com/codecheesee/aurasynk-studio">GitHub</a></nav>
   </footer>
 </body>
 </html>

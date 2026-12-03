@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuraSynk Terms, Privacy &amp; Safety Notice · Studio Legal</title>
+  <meta name="description" content="Terms and Conditions, Photosensitive Epilepsy Warning, Multi-PC Household License Policy, Razorpay Refund Rules, and India DPDP Act 2023 Privacy Notice for AuraSynk Studio.">
+  <link rel="canonical" href="https://codecheesee.github.io/aurasynk-studio/terms.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AuraSynk Studio · Terms, Privacy &amp; Health Warning">
+  <meta property="og:description" content="Read how AuraSynk protects your audio locally (zero raw audio uploaded), explains 3-PC same-home licensing, and details your 3-hour active trial and 7-day technical refund window.">
+  <meta property="og:url" content="https://codecheesee.github.io/aurasynk-studio/terms.html">
+  <meta property="og:image" content="https://codecheesee.github.io/aurasynk-studio/assets/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body class="field-guide">
+  <a href="#content" class="guide-skip">Skip to terms</a>
+  <header class="guide-nav guide-width"><a class="brand" href="./"><img src="assets/mark.svg" width="31" height="31" alt="">AuraSynk</a><a class="guide-back" href="./">Back to home <span aria-hidden="true">↗</span></a></header>
+  <main id="content" class="guide-width">
+    <div class="guide-head">
+      <p class="guide-kicker">Effective December 2026 · Version 2026-12</p>
+      <h1>Terms, privacy &amp;<br><em>safety notice.</em></h1>
+      <p class="guide-deck">Plain-English terms governing AuraSynk Studio, our 3-hour metered real-bulb trial, 1-household multi-PC licensing, photosensitive lighting safety, and local-first privacy under India’s DPDP Act 2023.</p>
+      <a class="guide-download" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta-Setup.exe">Download Studio Installer (.exe) <span aria-hidden="true">↓</span></a>
+      <small class="guide-build">Single-click Windows 11 x64 Installer · EULA shown at install + inside Studio before light sync</small>
+    </div>
+
+    <div class="guide-layout">
+      <nav aria-label="Legal sections" class="guide-contents">
+        <a href="#safety">1. Photosensitive Warning</a>
+        <a href="#trial">2. 3-Hour Trial Rules</a>
+        <a href="#multi-pc">3. 3-PC Household Rule</a>
+        <a href="#privacy">4. Privacy &amp; DPDP 2023</a>
+        <a href="#refunds">5. Billing &amp; Refunds</a>
+        <a href="#disclaimer">6. Liability &amp; Law</a>
+      </nav>
+      <div class="guide-copy">
+        <section id="safety">
+          <h2>1. Photosensitive Seizure &amp; Safety Warning</h2>
+          <div class="guide-callout">
+            <h3>Important Health Notice</h3>
+            <p>AuraSynk drives dynamic color transitions, rapid brightness pulses, and beat transients across smart RGB/RGBCW bulbs. A small percentage of individuals may experience photosensitive epileptic seizures, dizziness, eye strain, or disorientation when exposed to flashing light patterns—even with no prior medical history.</p>
+          </div>
+          <p><strong>Stop syncing immediately</strong> and consult a physician if you or anyone in your room feels unwell. Sensitive households should enable <strong>Reduce motion</strong> and lower the ceiling brightness in <strong>Settings</strong>. Never rely on smart room lighting synchronized by AuraSynk for emergency illumination.</p>
+        </section>
+
+        <section id="trial">
+          <h2>2. 3-Hour Metered Active Trial</h2>
+          <p>Every new user receives <strong>3 hours (10,800 seconds) of active music-sync time</strong> with paired smart bulbs.</p>
+          <ul>
+            <li><strong>Only active music sync counts:</strong> keeping AuraSynk open while sync is stopped, pairing via QR, or running flash tests never uses your 3-hour meter.</li>
+            <li><strong>Clean completion:</strong> once 10,800 active seconds are reached, light sync pauses cleanly until an <code>AURA-LIC-V1</code> license key is activated.</li>
+            <li><strong>Fair-use enforcement:</strong> circumventing the trial meter via spoofed machine IDs, automated bulk accounts, binary tampering, or leaked keys is prohibited and automatically voids access.</li>
+          </ul>
+        </section>
+
+        <section id="multi-pc">
+          <h2>3. 1-Household Multi-PC License (“2 PCs / 3 PCs” Clarification)</h2>
+          <p>Paid lifetime plans are <strong>one-time purchases for one purchaser / household</strong>—not separate reseller accounts for third parties:</p>
+          <ul>
+            <li><strong>Creator Pass (2 PCs)</strong> and <strong>Pro Lifetime / Guided Setup (3 PCs)</strong> allow activating your single <code>AURA-LIC-V1</code> key on up to 2 or 3 Windows PCs that you own in your household (for example your gaming desktop, living-room mini PC, and laptop).</li>
+            <li><strong>Same-home bulb handoff:</strong> physical Tuya v3.3 Wi-Fi bulbs accept <strong>one LAN TCP connection (port 6668) at a time</strong>. Clicking <strong>Stop sync</strong> on PC #1 cleanly sends the power-off frame and releases the bulb’s TCP socket, letting PC #2 in the same home immediately click <strong>Start sync</strong> and control the exact same lights without closing AuraSynk on PC #1.</li>
+          </ul>
+        </section>
+
+        <section id="privacy">
+          <h2>4. Privacy Notice (Zero Raw Audio &amp; India DPDP Act 2023)</h2>
+          <p>AuraSynk is engineered around strict data minimization compliant with India’s <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> and global privacy standards:</p>
+          <ul>
+            <li><strong>Zero raw audio uploaded:</strong> Windows WASAPI loopback PCM audio stays strictly in local memory. Raw audio or microphone sound is never recorded to disk or sent over the network.</li>
+            <li><strong>Smart Life / Tuya keys stay local:</strong> device IDs, local AES keys, and LAN IP addresses are stored inside <code>%LOCALAPPDATA%\AuraSynk</code> protected with <strong>Windows DPAPI</strong> encryption. Unencrypted local keys never leave your PC.</li>
+            <li><strong>Data we do process:</strong> Google sign-in subject ID (trial onboarding), irreversible one-way <strong>SHA-256 hashes</strong> of your machine fingerprint and bulb ID (to prevent repeat trial abuse and bind your paid device lease), checkout email/order ID (via Razorpay, used solely to deliver and recover your license at <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">/claim</a>), and compact ~320-byte Music Information Retrieval (MIR) tempo/band vectors when cloud choreography is enabled.</li>
+            <li><strong>Your DPDP rights (Consent &amp; Erasure):</strong> by explicitly accepting these terms during setup or clickwrap consent, you consent to the minimal processing above. You may withdraw consent or request erasure of cloud trial/claim records via <a href="https://github.com/codecheesee/aurasynk-studio/issues">Support</a> with your checkout reference (never post raw keys publicly).</li>
+          </ul>
+        </section>
+
+        <section id="refunds">
+          <h2>5. Payments, 7-Day Technical Refunds &amp; Revocation</h2>
+          <p>Checkout payments are processed securely by <strong>Razorpay</strong> (UPI, Cards, NetBanking in India, or international cards). Because every user receives 3 full hours to test their exact bulbs before paying, purchases are final upon key issuance <strong>except</strong> under our <strong>7-day technical refund window</strong> if verified hardware incompatibility prevents a supported Tuya v3.3 RGB/RGBCW bulb from functioning and troubleshooting cannot resolve it.</p>
+          <p>Approved refunds or payment chargebacks automatically revoke the corresponding <code>AURA-LIC-V1</code> key and device leases.</p>
+        </section>
+
+        <section id="disclaimer">
+          <h2>6. Disclaimers, Third-Party Trademarks &amp; Governing Law</h2>
+          <p>AuraSynk Studio is independent software and is not affiliated with Tuya Inc., Smart Life, Wipro, Halonix, Philips Hue, Spotify AB, Razorpay, or Google LLC. THE SOFTWARE IS PROVIDED “AS IS” WITHOUT WARRANTIES OF ANY KIND TO THE MAXIMUM EXTENT PERMITTED BY LAW.</p>
+          <p>These Terms are governed by the laws of <strong>India</strong>, and competent courts in India hold exclusive jurisdiction over disputes arising under these Terms.</p>
+          <p class="guide-support"><a href="guide.html">Read the 30-second Setup Guide ↗</a> · <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Self-Serve License Claim ↗</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="guide-footer guide-width"><a class="brand" href="./"><img src="assets/mark.svg" width="26" height="26" alt="">AuraSynk</a><a href="#content">Back to top ↑</a></footer>
+</body>
+</html>
