@@ -74,11 +74,11 @@ button:disabled { cursor: default; }
 .hero h1 { color: #fcf8f3; font-size: clamp(78px, 8.2vw, 132px); line-height: .91; letter-spacing: -.085em; font-weight: 760; }
 .hero h1 em { display: inline-block; font-family: "Instrument Serif", Georgia, serif; font-size: 1.25em; font-weight: 400; font-style: italic; line-height: .85; letter-spacing: -.045em; color: var(--accent); }
 .hero-copy > p { max-width: 395px; margin: clamp(21px, 2vw, 32px) 0 0; color: #e0dadd; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.43; letter-spacing: -.02em; text-wrap: pretty; }
-.hero-actions { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 34px); margin-top: clamp(24px, 2.2vw, 34px); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 2.2vw, 34px); margin-top: clamp(24px, 2.2vw, 34px); }
 .primary { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 49px; padding: 12px 23px; border: 0; border-radius: 99px; background: var(--accent); color: #1c1328; font-size: 15px; font-weight: 750; text-decoration: none; white-space: nowrap; }
 .primary:hover, .round-play:hover { background: #e1cdff; }
 .primary .icon { width: 16px; height: 16px; }
-.text-link { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #aa9dab; color: var(--ink); font-size: 15px; font-weight: 650; text-decoration: none; }
+.text-link { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #aa9dab; color: var(--ink); font-size: 15px; font-weight: 650; text-decoration: none; white-space: nowrap; }
 .text-link:hover { color: var(--accent); border-color: var(--accent); }
 .text-link .icon { width: 17px; height: 17px; }
 .player { display: grid; grid-template-columns: auto minmax(175px, .55fr) minmax(130px, 1.7fr) auto auto; align-items: center; gap: clamp(14px, 2vw, 34px); min-height: 77px; margin-top: 62px; padding: 14px clamp(15px, 1.7vw, 27px); border: 1px solid #81747d; border-radius: 13px; background: #151215ed; }
