@@ -64,7 +64,9 @@ async function checkSite(browser, width, height) {
     const trialBtn = page.locator('#download-trial');
     assert(await trialBtn.isVisible(), 'Trial download CTA must be visible');
     const href = await trialBtn.getAttribute('href');
-    assert(href && href.endsWith('AuraSynk-Try.exe'), 'Trial download must link to AuraSynk-Try.exe');
+    assert(href && href.endsWith('AuraSynk-2.2.0-beta.1-windows-x64.zip'), 'Trial Studio download must link to Studio ZIP');
+    const quickHref = await page.locator('#download-quick-trial').getAttribute('href');
+    assert(quickHref && quickHref.endsWith('AuraSynk-Try.exe'), 'Quick showcase link must point to AuraSynk-Try.exe');
 
     assert.equal(await page.locator('#trial-steps .trial-step').count(), 3);
     assert.equal(await page.locator('#pricing .price-card').count(), 3);

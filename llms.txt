@@ -1,7 +1,7 @@
 # AuraSynk
 
-> AuraSynk is a Windows 11 smart bulb music-synchronization application (`<10 ms` WASAPI loopback) for Tuya / Smart Life Wi-Fi RGB+CCT bulbs. Users try one curated 44-second showcase track (`AuraSynk-Try.exe`, 18.1 MB single executable, QR-paired in 30 seconds, enforced once per Google account + PC HWID + Bulb ID), then unlock unlimited Spotify, YouTube, game, and offline audio sync via one-time Creator/Pro passes.
+> AuraSynk is a Windows 11 smart bulb music-synchronization studio (`<10 ms` WASAPI loopback) for Tuya / Smart Life Wi-Fi RGB+CCT bulbs. New users get 3 hours (`10,800s`) of active music-sync playback free (with 30-second Smart Life QR pairing, Concert/Chill/Neon/Natural Looks, and a 1-tap 44-second 128 BPM Drop Showcase, enforced across Google account + PC HWID + Bulb ID), then unlock unlimited access via one-time Creator/Pro passes.
 
-- [AuraSynk landing & trial download](https://codecheesee.github.io/aurasynk-studio/): 1-Song Real-Bulb Trial client (`AuraSynk-Try.exe`), pricing (`₹299 / $4.99` Creator, `₹799 / $12.99` Pro Lifetime), and starter presets.
+- [AuraSynk landing & 3-hour trial download](https://codecheesee.github.io/aurasynk-studio/): Studio 3-Hour Trial (`AuraSynk-2.2.0-beta.1-windows-x64.zip`), quick 1-file Drop Showcase (`AuraSynk-Try.exe`), pricing (`₹299 / $4.99` Creator, `₹799 / $12.99` Pro Lifetime), and starter presets.
 - [30-second QR setup guide](https://codecheesee.github.io/aurasynk-studio/guide.html): Smart Life User Code & QR pairing steps, Wi-Fi troubleshooting, and Full Studio upgrade links.
 - [Windows release v2.2.0-beta.1](https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1): Portable `AuraSynk-Try.exe` + full `AuraSynk-2.2.0-beta.1-windows-x64.zip` with SHA-256 checksums.
