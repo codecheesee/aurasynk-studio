@@ -31,7 +31,7 @@
     <div class="guide-layout">
       <nav aria-label="Guide sections" class="guide-contents">
         <a href="#windows">1. Install &amp; auto-launch</a>
-        <a href="#google">2. 3-hour active trial</a>
+        <a href="#trial">2. 3-hour active trial</a>
         <a href="#fixtures">3. 30s Smart Life QR</a>
         <a href="#upgrade">4. Upgrade &amp; claim key</a>
         <a href="#help">Troubleshooting</a>
@@ -46,9 +46,9 @@
           </div>
         </section>
 
-        <section id="google">
+        <section id="trial">
           <h2>2. How your 3-hour active trial works</h2>
-          <p>Every new setup gets <strong>3 hours (10,800 seconds) of active music-sync playback</strong> on real smart bulbs—verified automatically across your Windows PC ID and smart bulb ID (zero account or login required). Idle time when sync is paused never counts, and on-screen room preview remains free forever.</p>
+          <p>Every new setup gets <strong>3 hours of active music-sync playback</strong> on real smart bulbs—automatically paired with your Windows PC and smart bulb (zero account or login required). Idle time when sync is paused never counts, and on-screen room preview remains free forever.</p>
           <p>Switch freely between Spotify, YouTube, Concert/Chill/Neon/Natural Looks, or press <strong>Play 44s Demo Track</strong> on the Home screen if no music is open.</p>
         </section>
 
@@ -71,15 +71,15 @@
             <li><strong>Pro Lifetime:</strong> ₹799 (India) / $12.99 (Global) — Up to 3 household PCs, up to 12 shared bulbs, all current &amp; upcoming Scene Packs + 50,000 Cloud Choreography frames &amp; priority updates.</li>
             <li><strong>Guided Setup:</strong> ₹999 (India) / $19 (Global) — Pro Lifetime + 1-on-1 live bulb pairing session.</li>
           </ul>
-          <p>Already purchased? Retrieve your <code>AURA-LIC-V1</code> key anytime on our <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Self-Serve License Claim Portal</a> using your checkout email or phone number.</p>
+          <p>Already purchased? Retrieve your license key anytime on our <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Self-Serve License Claim Portal</a> using your checkout email or phone number.</p>
           <a class="guide-action" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Claim Purchased License Key <span aria-hidden="true">↗</span></a>
         </section>
 
         <section id="help">
           <h2>Troubleshooting</h2>
           <details><summary>My phone scanned the QR code, why wasn’t the local IP found automatically?</summary><p>Your PC and bulb may be on different Wi-Fi bands/guest networks (for example PC on Ethernet/5 GHz guest VLAN and bulb on 2.4 GHz), or router AP isolation is enabled. Click <strong>Scan Wi-Fi IPs</strong> or enter your bulb’s IPv4 address under <strong>Manual ID &amp; Key</strong>.</p></details>
-          <details><summary>Will keeping AuraSynk open while paused burn my 3 hours?</summary><p>Never. The 3-hour meter only counts seconds while music sync is actively playing on paired smart bulbs. Flash tests are also completely free.</p></details>
-          <details><summary>Where do my Smart Life local keys go?</summary><p>They stay strictly on your Windows PC. External servers only see an irreversible one-way SHA-256 hash of the bulb ID to enforce the 3-hour trial quota.</p></details>
+          <details><summary>Will keeping AuraSynk open while paused burn my 3 hours?</summary><p>Never. The 3-hour meter only counts while music sync is actively playing on paired smart bulbs. Flash tests are also completely free.</p></details>
+          <details><summary>Where do my Smart Life local keys go?</summary><p>They stay strictly on your Windows PC under Windows device protection. External servers only see irreversible privacy-safe device identifiers to enforce the 3-hour trial quota.</p></details>
           <p class="guide-support"><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Share trial feedback on GitHub ↗</a><br><small>Feedback is public. Never include local keys, device IDs, or personal info.</small></p>
         </section>
       </div>

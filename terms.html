@@ -49,10 +49,10 @@
 
         <section id="trial">
           <h2>2. 3-Hour Metered Active Trial</h2>
-          <p>Every new user receives <strong>3 hours (10,800 seconds) of active music-sync time</strong> with paired smart bulbs.</p>
+          <p>Every new user receives <strong>3 hours of active music-sync time</strong> with paired smart bulbs.</p>
           <ul>
             <li><strong>Only active music sync counts:</strong> keeping AuraSynk open while sync is stopped, pairing via QR, or running flash tests never uses your 3-hour meter.</li>
-            <li><strong>Clean completion:</strong> once 10,800 active seconds are reached, light sync pauses cleanly until an <code>AURA-LIC-V1</code> license key is activated.</li>
+            <li><strong>Clean completion:</strong> once 3 active hours are reached, light sync pauses cleanly until a paid license key is activated.</li>
             <li><strong>Fair-use enforcement:</strong> circumventing the trial meter via spoofed machine IDs, automated bulk accounts, binary tampering, or leaked keys is prohibited and automatically voids access.</li>
           </ul>
         </section>
@@ -61,8 +61,8 @@
           <h2>3. 1-Household Multi-PC License (“2 PCs / 3 PCs” Clarification)</h2>
           <p>Paid lifetime plans are <strong>one-time purchases for one purchaser / household</strong>—not separate reseller accounts for third parties:</p>
           <ul>
-            <li><strong>Creator Pass (2 PCs)</strong> and <strong>Pro Lifetime / Guided Setup (3 PCs)</strong> allow activating your single <code>AURA-LIC-V1</code> key on up to 2 or 3 Windows PCs that you own in your household (for example your gaming desktop, living-room mini PC, and laptop).</li>
-            <li><strong>Same-home bulb handoff:</strong> physical Tuya (v3.3–v3.5) Wi-Fi bulbs accept <strong>one LAN TCP connection (port 6668) at a time</strong>. Clicking <strong>Stop sync</strong> on PC #1 cleanly sends the power-off frame and releases the bulb’s TCP socket, letting PC #2 in the same home immediately click <strong>Start sync</strong> and control the exact same lights without closing AuraSynk on PC #1.</li>
+            <li><strong>Creator Pass (2 PCs)</strong> and <strong>Pro Lifetime / Guided Setup (3 PCs)</strong> allow activating your single license key on up to 2 or 3 Windows PCs that you own in your household (for example your gaming desktop, living-room mini PC, and laptop).</li>
+            <li><strong>Same-home bulb handoff:</strong> compatible Tuya (v3.3–v3.5) Wi-Fi smart bulbs respond to <strong>one active controller at a time</strong>. Clicking <strong>Stop sync</strong> on PC #1 cleanly powers down light output and hands back bulb control so PC #2 in the same home can immediately click <strong>Start sync</strong> without closing AuraSynk on PC #1.</li>
           </ul>
         </section>
 
@@ -70,9 +70,9 @@
           <h2>4. Privacy Notice (Zero Raw Audio &amp; India DPDP Act 2023)</h2>
           <p>AuraSynk is engineered around strict data minimization compliant with India’s <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> and global privacy standards:</p>
           <ul>
-            <li><strong>Zero raw audio uploaded:</strong> Windows WASAPI loopback PCM audio stays strictly in local memory. Raw audio or microphone sound is never recorded to disk or sent over the network.</li>
-            <li><strong>Smart Life / Tuya keys stay local:</strong> device IDs, local AES keys, and LAN IP addresses are stored inside <code>%LOCALAPPDATA%\AuraSynk</code> protected with <strong>Windows DPAPI</strong> encryption. Unencrypted local keys never leave your PC.</li>
-            <li><strong>Data we do process:</strong> irreversible one-way <strong>SHA-256 hashes</strong> of your Windows machine fingerprint and smart bulb ID (to verify the 3-hour active trial and bind paid device leases with zero user account required), checkout email/order ID (via Razorpay, used solely to deliver and recover your license at <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">/claim</a>), and compact ~320-byte Music Information Retrieval (MIR) tempo/band vectors when cloud choreography is enabled.</li>
+            <li><strong>Zero raw audio uploaded:</strong> Windows audio playback stays strictly in temporary local memory on your PC. Raw audio or microphone sound is never recorded to disk or sent over the network.</li>
+            <li><strong>Smart Life / Tuya keys stay local:</strong> device IDs, local pairing keys, and local network addresses are stored privately on your computer using Windows device-level encryption and never leave your PC unencrypted.</li>
+            <li><strong>Data we do process:</strong> irreversible one-way cryptographic device identifiers derived from your PC and smart bulb (to verify the 3-hour active trial and bind paid device activations with zero user account required), checkout email/order ID (via Razorpay, used solely to deliver and recover your license at <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">/claim</a>), and lightweight musical beat/energy cues only when cloud choreography is enabled.</li>
             <li><strong>Your DPDP rights (Consent &amp; Erasure):</strong> by explicitly accepting these terms during setup or clickwrap consent, you consent to the minimal processing above. You may withdraw consent or request erasure of cloud trial/claim records via <a href="https://github.com/codecheesee/aurasynk-studio/issues">Support</a> with your checkout reference (never post raw keys publicly).</li>
           </ul>
         </section>
@@ -80,7 +80,7 @@
         <section id="refunds">
           <h2>5. Payments, 7-Day Technical Refunds &amp; Revocation</h2>
           <p>Checkout payments are processed securely by <strong>Razorpay</strong> (UPI, Cards, NetBanking in India, or international cards). Because every user receives 3 full hours to test their exact bulbs before paying, purchases are final upon key issuance <strong>except</strong> under our <strong>7-day technical refund window</strong> if verified hardware incompatibility prevents a supported Tuya (v3.3–v3.5) RGB/RGBCW bulb from functioning and troubleshooting cannot resolve it.</p>
-          <p>Approved refunds or payment chargebacks automatically revoke the corresponding <code>AURA-LIC-V1</code> key and device leases.</p>
+          <p>Approved refunds or payment chargebacks automatically revoke the corresponding license key and device activations.</p>
         </section>
 
         <section id="disclaimer">

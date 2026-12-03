@@ -91,7 +91,7 @@ async function checkSite(browser, width, height) {
     assert(await page.locator('#safety h2').isVisible());
     assert(await page.locator('#multi-pc h2').isVisible());
     assert.deepEqual(errors, [], `Console or asset errors at ${width}px`);
-    console.log(`Passed ${width}px: 1-song trial hero, pricing, four preset downloads, FAQ and QR setup guide.`);
+    console.log(`Passed ${width}px: 3-hour trial hero, pricing, four preset downloads, FAQ and QR setup guide.`);
   } catch (error) {
     await page.screenshot({ path: path.join(evidence, `failure-${width}.png`) }).catch(() => {});
     throw error;
