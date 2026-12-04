@@ -1,10 +1,10 @@
 # AuraSynk
 
-Sync compatible Wi-Fi smart bulbs directly to **Spotify, YouTube, games, and offline audio** on Windows 11—with ultra-low-latency direct system audio sync and zero bridge hardware required.
+You bring the lights. AuraSynk handles the sync on Windows 11, pairing Tuya / Smart Life Wi-Fi bulbs in 30 seconds and syncing them directly to your music and screen with zero bridge hardware.
 
-- [Public website & 3-hour real-bulb trial download](https://codecheesee.github.io/aurasynk-studio/)
-- [30-Second Smart Life QR Bulb Setup Guide](https://codecheesee.github.io/aurasynk-studio/guide.html)
+- [Public website & 3-hour trial download](https://codecheesee.github.io/aurasynk-studio/)
+- [30-Second Smart Life QR Setup Guide](https://codecheesee.github.io/aurasynk-studio/guide.html)
 - [Terms, Privacy & Photosensitive Safety Notice](https://codecheesee.github.io/aurasynk-studio/terms.html)
-- [Download AuraSynk Studio Installer (`AuraSynk-2.2.0-beta-Setup.exe`) & Quick Showcase beta](https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1)
+- [Download AuraSynk Studio Installer (`AuraSynk-2.2.0-beta-Setup.exe`)](https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1)
 
-Try **3 full hours of active music-sync playback** free on your real bulbs across Spotify, YouTube, games, and our 44-second Demo Track (zero account required), then unlock unlimited sync with a one-time **Creator Pass (₹299 / \$4.99, 2 household PCs)** or **Pro Lifetime (₹799 / \$12.99, 3 household PCs)**.
+Try **3 active hours free** on your real bulbs across Music Sync, Video & Screen Sync, and the 44-second Demo Track (no account needed). Unlock unlimited sync once with **Creator Pass (₹299 / $4.99, 2 home PCs)** or **Pro Lifetime (₹799 / $12.99, 3 home PCs)**.

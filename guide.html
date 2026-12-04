@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AuraSynk Setup Guide · 30-Second Smart Life QR &amp; 3-Hour Bulb Trial</title>
-  <meta name="description" content="Step-by-step setup guide for AuraSynk Studio (3-hour active real-bulb trial): pair Tuya / Smart Life RGB bulbs via QR code in 30 seconds and sync Spotify, YouTube &amp; games live.">
+  <title>AuraSynk Setup Guide · Pair Bulbs &amp; Start Syncing in 30 Seconds</title>
+  <meta name="description" content="Install AuraSynk Studio on Windows 11, scan your Smart Life QR in 30 seconds, and start your 3-hour free trial with music or screen color sync.">
   <link rel="canonical" href="https://codecheesee.github.io/aurasynk-studio/guide.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="AuraSynk 30-Second Bulb Setup &amp; 3-Hour Trial Guide">
-  <meta property="og:description" content="Download AuraSynk Studio, scan Smart Life QR in 30 seconds, flash-test your bulbs, and enjoy 3 hours of real-time music sync.">
+  <meta property="og:title" content="AuraSynk Setup Guide · 30-Second Smart Life QR &amp; Trial">
+  <meta property="og:description" content="Install AuraSynk on Windows 11, scan one QR inside Smart Life, test your bulbs, and run Music or Video &amp; Screen Sync for 3 active hours free.">
   <meta property="og:url" content="https://codecheesee.github.io/aurasynk-studio/guide.html">
   <meta property="og:image" content="https://codecheesee.github.io/aurasynk-studio/assets/social-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,16 +21,16 @@
   <header class="guide-nav guide-width"><a class="brand" href="./"><img src="assets/mark.svg" width="31" height="31" alt="">AuraSynk</a><a class="guide-back" href="./">Back to home <span aria-hidden="true">↗</span></a></header>
   <main id="content" class="guide-width">
     <div class="guide-head">
-      <p class="guide-kicker">Easy 30-second setup guide</p>
-      <h1>Connect your bulbs.<br><em>Feel 3 hours live.</em></h1>
-      <p class="guide-deck">No Tuya Developer portal, no bridge, and no account sign-up needed. Install AuraSynk Studio, scan one QR code inside Smart Life, and sync Spotify, YouTube, games &amp; our 44s Demo Track directly to your real bulbs for 3 free active hours.</p>
-      <a class="guide-download" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta-Setup.exe">Download 3-Hour Trial Installer (.exe) <span aria-hidden="true">↓</span></a>
-      <small class="guide-build">Windows 11 x64 · Single-click installer (auto-launches Studio) · <a href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-Try.exe">1-file Demo Track Runner (.exe)</a> · <a href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta.1-windows-x64.zip">Portable .zip archive</a></small>
+      <p class="guide-kicker">Quick Setup Guide</p>
+      <h1>Pair your bulbs.<br><em>Start syncing in 30 seconds.</em></h1>
+      <p class="guide-deck">No Tuya Developer portal, no hub hardware, and no account sign-up. Install AuraSynk Studio, scan one QR code from Smart Life, and try Music or Video &amp; Screen Sync free for 3 active hours.</p>
+      <a class="guide-download" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta-Setup.exe">Download for Windows 11 (.exe) <span aria-hidden="true">↓</span></a>
+      <small class="guide-build">Windows 11 x64 · One-click installer · <a href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-Try.exe">Demo Track Runner (.exe)</a> · <a href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta.1-windows-x64.zip">Portable .zip</a></small>
     </div>
 
     <div class="guide-layout">
       <nav aria-label="Guide sections" class="guide-contents">
-        <a href="#windows">1. Install &amp; auto-launch</a>
+        <a href="#windows">1. Install Studio</a>
         <a href="#trial">2. 3-hour active trial</a>
         <a href="#fixtures">3. 30s Smart Life QR</a>
         <a href="#upgrade">4. Upgrade &amp; claim key</a>
@@ -38,49 +38,50 @@
       </nav>
       <div class="guide-copy">
         <section id="windows">
-          <h2>1. Install &amp; auto-launch AuraSynk Studio</h2>
-          <p>Run <strong>AuraSynk-2.2.0-beta-Setup.exe</strong>—no manual folder extraction and no admin prompt required. Review and accept the EULA &amp; Photosensitive Safety Notice, click Install, and <strong>AuraSynk Studio launches automatically</strong>. (Prefer standalone files? Grab the portable <code>.zip</code> or single-file <code>AuraSynk-Try.exe</code> on the <a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">release page</a>.)</p>
+          <h2>1. Install and launch AuraSynk Studio</h2>
+          <p>Run <strong>AuraSynk-2.2.0-beta-Setup.exe</strong>. No manual extraction or admin prompt needed. Accept the EULA and Photosensitive Notice, click Install, and Studio opens when done. (Prefer a portable folder or the standalone demo runner? Both are on the <a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">release page</a>.)</p>
           <div class="guide-callout">
             <h3>First launch tip (unsigned beta)</h3>
-            <p>Because this beta <code>.exe</code> does not yet carry an EV/OV Authenticode certificate, Windows SmartScreen may ask before opening. Verify the SHA-256 checksum on the <a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">release page</a>, click <strong>More info → Run anyway</strong>, and ensure Microsoft Edge WebView2 is present (built into Windows 11).</p>
+            <p>Since this beta installer is not code-signed yet, Windows SmartScreen may ask before running it. You can check the SHA-256 hash on the <a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">release page</a>, then click <strong>More info → Run anyway</strong>.</p>
           </div>
         </section>
 
         <section id="trial">
-          <h2>2. How your 3-hour active trial works</h2>
-          <p>Every new setup gets <strong>3 hours of active music-sync playback</strong> on real smart bulbs—automatically paired with your Windows PC and smart bulb (zero account or login required). Idle time when sync is paused never counts, and on-screen room preview remains free forever.</p>
-          <p>Switch freely between Spotify, YouTube, Concert/Chill/Neon/Natural Looks, or press <strong>Play 44s Demo Track</strong> on the Home screen if no music is open.</p>
+          <h2>2. How your 3-hour trial works</h2>
+          <p>Every Windows PC and smart bulb gets <strong>3 active hours of live sync</strong> with no login needed. Keeping Studio open while stopped or running quick bulb tests never burns your clock, and the on-screen preview stays free anytime.</p>
+          <p>Toggle between <strong>Music</strong> and <strong>Video &amp; Screen</strong> right on the Home tab, or press <strong>Play 44s Demo Track</strong> when no music is queued up.</p>
         </section>
 
         <section id="fixtures">
-          <h2>3. Pair Tuya / Smart Life bulbs in 30 seconds (QR scan)</h2>
+          <h2>3. Pair Tuya or Smart Life bulbs in 30 seconds</h2>
           <ol>
-            <li>Make sure your smart bulbs (Wipro, Halonix, or any Tuya v3.3–v3.5 / Smart Life Wi-Fi RGB bulb) are turned on and connected to the <strong>same 2.4 GHz Wi-Fi network</strong> as your Windows PC.</li>
-            <li>On your phone, open the <strong>Smart Life</strong> or <strong>Tuya Smart</strong> app and go to:<br><strong>Me (bottom right) → Settings (top right) → Account and Security → User Code</strong>.</li>
-            <li>In AuraSynk Studio, open <strong>Lights → Add light → Quick Smart Life QR (30s)</strong>, paste your <strong>User Code</strong>, and click <strong>Generate QR</strong>.</li>
-            <li>On your phone app Home tab, tap <strong>+ (top right) → Scan</strong>, scan the QR code on screen, and confirm.</li>
-            <li>AuraSynk automatically imports your bulb keys and scans Wi-Fi for IPs. Click <strong>Add selected lights &amp; test</strong> to verify your bulbs flash, then press <strong>Start sync</strong> or <strong>Play 44s Demo Track</strong>.</li>
+            <li>Plug in your bulbs (Wipro, Halonix, or any Tuya v3.3 to v3.5 / Smart Life Wi-Fi RGB bulb) on the <strong>same 2.4 GHz Wi-Fi network</strong> as your Windows PC.</li>
+            <li>On your phone, open <strong>Smart Life</strong> or <strong>Tuya Smart</strong> and go to:<br><strong>Me (bottom right) → Settings (top right) → Account and Security → User Code</strong>.</li>
+            <li>Inside AuraSynk Studio, open <strong>Lights → Add light → Quick Smart Life QR (30s)</strong>, paste your <strong>User Code</strong>, and click <strong>Generate QR</strong>.</li>
+            <li>In Smart Life Home on your phone, tap <strong>+ (top right) → Scan</strong>, scan the code on your screen, and confirm.</li>
+            <li>AuraSynk pulls your bulb keys and scans local Wi-Fi for IPs automatically. Click <strong>Add selected lights &amp; test</strong> (or use the <strong>Test</strong> button beside any light later), then hit <strong>Start sync</strong> on Home.</li>
           </ol>
         </section>
 
         <section id="upgrade">
-          <h2>4. Loved the 3 hours? Unlock Forever &amp; Claim Your Key</h2>
-          <p>Once your 3 active hours complete, bulb sync pauses cleanly until you enter a one-time license key in <strong>Settings → Advanced → Pro Pass &amp; Creator License</strong>:</p>
+          <h2>4. Ready to unlock unlimited sync?</h2>
+          <p>Once your 3 active hours finish, bulb sync pauses cleanly until you enter a one-time license key in <strong>Settings → Advanced</strong>:</p>
           <ul>
-            <li><strong>Creator Pass:</strong> ₹299 (India) / $4.99 (Global) — Up to 2 household PCs, up to 4 bulbs, unlimited Spotify/YouTube/game sync + upcoming <em>After Hours</em> Scene Pack (3 broadcast cues) &amp; 10,000 Cloud Choreography frames.</li>
-            <li><strong>Pro Lifetime:</strong> ₹799 (India) / $12.99 (Global) — Up to 3 household PCs, up to 12 shared bulbs, all current &amp; upcoming Scene Packs + 50,000 Cloud Choreography frames &amp; priority updates.</li>
-            <li><strong>Guided Setup:</strong> ₹999 (India) / $19 (Global) — Pro Lifetime + 1-on-1 live bulb pairing session.</li>
+            <li><strong>Creator Pass (₹299 India / $4.99 Global):</strong> Up to 2 household PCs, up to 4 bulbs, unlimited Music &amp; Video Sync, plus the upcoming <em>After Hours</em> Scene Pack and 10,000 Cloud Choreography frames.</li>
+            <li><strong>Pro Lifetime (₹799 India / $12.99 Global):</strong> Up to 3 household PCs, up to 12 shared bulbs, all current and upcoming Scene Packs, 50,000 Cloud Choreography frames, and priority updates.</li>
+            <li><strong>Guided Setup (₹999 India / $19 Global):</strong> Pro Lifetime plus a live 1-on-1 setup session to pair tricky bulbs.</li>
           </ul>
-          <p>Already purchased? Retrieve your license key anytime on our <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Self-Serve License Claim Portal</a> using your checkout email or phone number.</p>
+          <p>Already purchased? Grab your license key anytime from the <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Self-Serve License Claim Portal</a> using your checkout email or phone number.</p>
           <a class="guide-action" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Claim Purchased License Key <span aria-hidden="true">↗</span></a>
         </section>
 
         <section id="help">
           <h2>Troubleshooting</h2>
-          <details><summary>My phone scanned the QR code, why wasn’t the local IP found automatically?</summary><p>Your PC and bulb may be on different Wi-Fi bands/guest networks (for example PC on Ethernet/5 GHz guest VLAN and bulb on 2.4 GHz), or router AP isolation is enabled. Click <strong>Scan Wi-Fi IPs</strong> or enter your bulb’s IPv4 address under <strong>Manual ID &amp; Key</strong>.</p></details>
-          <details><summary>Will keeping AuraSynk open while paused burn my 3 hours?</summary><p>Never. The 3-hour meter only counts while music sync is actively playing on paired smart bulbs. Flash tests are also completely free.</p></details>
-          <details><summary>Where do my Smart Life local keys go?</summary><p>They stay strictly on your Windows PC under Windows device protection. External servers only see irreversible privacy-safe device identifiers to enforce the 3-hour trial quota.</p></details>
-          <p class="guide-support"><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Share trial feedback on GitHub ↗</a><br><small>Feedback is public. Never include local keys, device IDs, or personal info.</small></p>
+          <details><summary>I scanned the QR code, why didn't my bulb IP show up automatically?</summary><p>Your PC and bulb are likely on separate Wi-Fi bands or guest VLANs, or your router blocks local device discovery (AP isolation). Connect both to the same network, click <strong>Scan Wi-Fi IPs</strong>, or enter the bulb IPv4 address under <strong>Manual ID &amp; Key</strong>.</p></details>
+          <details><summary>Does leaving AuraSynk open while paused drain my 3 hours?</summary><p>No. The timer only ticks while active sync is running light commands out to paired bulbs. Quick test flashes are free too.</p></details>
+          <details><summary>Why did Video &amp; Screen Sync switch to audio mode on Netflix?</summary><p>Protected streams blank out screen capture in Windows for copyright protection. When AuraSynk detects a protected stream while audio is playing, it automatically switches to cinema audio lighting until normal screen pixels return.</p></details>
+          <details><summary>Where do my Smart Life keys live?</summary><p>On your Windows PC, protected by local Windows device encryption. External servers only check one-way hardware hashes for your trial balance and license key.</p></details>
+          <p class="guide-support"><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Report an issue or send feedback on GitHub ↗</a><br><small>GitHub issues are public. Never paste local keys, device IDs, or private emails.</small></p>
         </section>
       </div>
     </div>
