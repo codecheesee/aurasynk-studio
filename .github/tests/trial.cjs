@@ -69,7 +69,7 @@ async function checkSite(browser, width, height) {
     assert(guideHref && guideHref.endsWith('guide.html'), 'Hero secondary CTA must link to Setup Guide');
 
     assert.equal(await page.locator('#trial-steps .trial-step').count(), 3);
-    assert.equal(await page.locator('#pricing .price-card').count(), 3);
+    assert.equal(await page.locator('#pricing .price-card').count(), 4);
 
     for (const look of looks) {
       await checkDownload(page, look);
@@ -118,7 +118,7 @@ async function main() {
     await page.locator('header nav a[href$="guide.html"]').click();
     assert(await page.locator('#fixtures h2').isVisible());
     assert.deepEqual(errors, []);
-    console.log('Passed without JavaScript: 1-song trial funnel, recipes, FAQ and setup guide.');
+    console.log('Passed without JavaScript: 3-hour trial funnel, recipes, FAQ and setup guide.');
   } finally {
     await browser.close();
   }

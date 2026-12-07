@@ -1,0 +1,498 @@
+(() => {
+  "use strict";
+
+  const DEFAULT_EDGE_BASE = "https://aura-edge-ingest-prod.n-gorai098.workers.dev";
+
+  const EU_COUNTRIES = new Set([
+    "AT", "BE", "CY", "DE", "EE", "ES", "FI", "FR", "GR", "HR",
+    "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK",
+  ]);
+
+  const PPP_COUNTRIES = new Set([
+    "AR", "BD", "BR", "CL", "CO", "EG", "ID", "KE", "LK", "MX",
+    "MY", "NG", "NP", "PE", "PH", "PK", "PL", "RO", "TH", "TR",
+    "UA", "VN", "ZA",
+  ]);
+
+  const TIMEZONE_TO_COUNTRY = {
+    "Asia/Kolkata": "IN",
+    "Asia/Calcutta": "IN",
+    "Europe/London": "GB",
+    "Europe/Berlin": "DE",
+    "Europe/Paris": "FR",
+    "Europe/Madrid": "ES",
+    "Europe/Rome": "IT",
+    "Europe/Amsterdam": "NL",
+    "Europe/Vienna": "AT",
+    "Europe/Brussels": "BE",
+    "Europe/Dublin": "IE",
+    "Europe/Lisbon": "PT",
+    "Europe/Athens": "GR",
+    "Europe/Helsinki": "FI",
+    "Europe/Luxembourg": "LU",
+    "Europe/Riga": "LV",
+    "Europe/Vilnius": "LT",
+    "Europe/Tallinn": "EE",
+    "Europe/Bratislava": "SK",
+    "Europe/Ljubljana": "SI",
+    "Europe/Zagreb": "HR",
+    "Europe/Nicosia": "CY",
+    "Europe/Malta": "MT",
+    "Atlantic/Canary": "ES",
+    "America/Sao_Paulo": "BR",
+    "America/Mexico_City": "MX",
+    "America/Argentina/Buenos_Aires": "AR",
+    "America/Bogota": "CO",
+    "America/Lima": "PE",
+    "America/Santiago": "CL",
+    "Asia/Dhaka": "BD",
+    "Asia/Karachi": "PK",
+    "Asia/Jakarta": "ID",
+    "Asia/Manila": "PH",
+    "Asia/Bangkok": "TH",
+    "Asia/Ho_Chi_Minh": "VN",
+    "Asia/Kuala_Lumpur": "MY",
+    "Asia/Colombo": "LK",
+    "Asia/Kathmandu": "NP",
+    "Africa/Lagos": "NG",
+    "Africa/Cairo": "EG",
+    "Africa/Nairobi": "KE",
+    "Africa/Johannesburg": "ZA",
+    "Europe/Warsaw": "PL",
+    "Europe/Bucharest": "RO",
+    "Europe/Istanbul": "TR",
+    "Europe/Kyiv": "UA",
+  };
+
+  const PRICING_TABLES = {
+    IN: {
+      region_tier: "IN",
+      label: "India",
+      currency: "INR",
+      symbol: "₹",
+      is_ppp: false,
+      provider: "razorpay",
+      selectCode: "IN",
+      offers: {
+        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 29900, amount: 299, display: "₹299", currency: "INR" },
+        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 79900, amount: 799, display: "₹799", currency: "INR" },
+        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 99900, amount: 999, display: "₹999", currency: "INR" },
+      },
+    },
+    GB: {
+      region_tier: "GB",
+      label: "United Kingdom",
+      currency: "GBP",
+      symbol: "£",
+      is_ppp: false,
+      provider: "dodo",
+      selectCode: "GB",
+      offers: {
+        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 399, amount: 3.99, display: "£3.99", currency: "GBP" },
+        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 999, amount: 9.99, display: "£9.99", currency: "GBP" },
+        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 1499, amount: 14.99, display: "£14.99", currency: "GBP" },
+      },
+    },
+    EU: {
+      region_tier: "EU",
+      label: "Europe / Eurozone",
+      currency: "EUR",
+      symbol: "€",
+      is_ppp: false,
+      provider: "dodo",
+      selectCode: "DE",
+      offers: {
+        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 449, amount: 4.49, display: "€4.49", currency: "EUR" },
+        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 1199, amount: 11.99, display: "€11.99", currency: "EUR" },
+        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 1799, amount: 17.99, display: "€17.99", currency: "EUR" },
+      },
+    },
+    PPP: {
+      region_tier: "PPP",
+      label: "Emerging / PPP Markets",
+      currency: "USD",
+      symbol: "$",
+      is_ppp: true,
+      provider: "dodo",
+      selectCode: "BR",
+      offers: {
+        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 299, amount: 2.99, display: "$2.99", currency: "USD" },
+        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 799, amount: 7.99, display: "$7.99", currency: "USD" },
+        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 1199, amount: 11.99, display: "$11.99", currency: "USD" },
+      },
+    },
+    GLOBAL: {
+      region_tier: "GLOBAL",
+      label: "United States / Global",
+      currency: "USD",
+      symbol: "$",
+      is_ppp: false,
+      provider: "dodo",
+      selectCode: "US",
+      offers: {
+        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 499, amount: 4.99, display: "$4.99", currency: "USD" },
+        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 1299, amount: 12.99, display: "$12.99", currency: "USD" },
+        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 1900, amount: 19, display: "$19.00", currency: "USD" },
+      },
+    },
+  };
+
+  const PROVIDER_LABELS = {
+    razorpay: "Razorpay (UPI, Cards & NetBanking)",
+    dodo: "Dodo Payments (Global Card & Local Checkout)",
+    paddle: "Paddle Billing (Global Card & PayPal)",
+  };
+
+  function normalizeBaseUrl(candidate) {
+    if (!candidate || typeof candidate !== "string") return "";
+    try {
+      const parsed = new URL(candidate.trim());
+      if (parsed.username || parsed.password || !parsed.hostname) return "";
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+      return parsed.toString().replace(/\/+$/, "");
+    } catch {
+      return "";
+    }
+  }
+
+  function isSafeNavigationUrl(candidate, allowHttpLoopback) {
+    if (!candidate || typeof candidate !== "string") return false;
+    try {
+      const parsed = new URL(candidate.trim());
+      if (parsed.username || parsed.password || !parsed.hostname) return false;
+      if (parsed.protocol === "https:") return true;
+      if (allowHttpLoopback && parsed.protocol === "http:") {
+        return ["127.0.0.1", "localhost", "::1", "[::1]"].includes(parsed.hostname);
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
+  function resolveEdgeConfig() {
+    const params = new URLSearchParams(window.location.search);
+    const globalBase = normalizeBaseUrl(window.AURASYNK_EDGE_BASE);
+    const paramBase = normalizeBaseUrl(params.get("edge_base"));
+    const bodyBase = normalizeBaseUrl(document.body?.dataset?.edgeBase);
+    const edgeBase = globalBase || paramBase || bodyBase || DEFAULT_EDGE_BASE;
+    const hasExplicitEdgeOverride = Boolean(globalBase || paramBase);
+    const isLoopback = ["127.0.0.1", "localhost", "::1", "[::1]"].includes(window.location.hostname);
+    return { edgeBase, hasExplicitEdgeOverride, isLoopback, params };
+  }
+
+  function sanitizeCountry(value) {
+    const code = String(value || "").trim().toUpperCase();
+    if (/^[A-Z]{2}$/.test(code) && code !== "XX" && code !== "T1") return code;
+    return "";
+  }
+
+  function sanitizeCurrency(value) {
+    const code = String(value || "").trim().toUpperCase();
+    if (["INR", "USD", "EUR", "GBP"].includes(code)) return code;
+    return "";
+  }
+
+  function detectOfflineCountry() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && TIMEZONE_TO_COUNTRY[tz]) {
+        return TIMEZONE_TO_COUNTRY[tz];
+      }
+    } catch {
+      // Ignore Intl errors in restricted environments.
+    }
+
+    const langs = [navigator.language, ...(Array.isArray(navigator.languages) ? navigator.languages : [])];
+    for (const lang of langs) {
+      if (typeof lang !== "string") continue;
+      const parts = lang.split(/[-_]/);
+      if (parts.length >= 2) {
+        const region = sanitizeCountry(parts[parts.length - 1]);
+        if (region) return region;
+      }
+    }
+    return "US";
+  }
+
+  function buildOfflinePricing(countryInput, currencyInput) {
+    const country = sanitizeCountry(countryInput) || detectOfflineCountry();
+    const currency = sanitizeCurrency(currencyInput);
+
+    let key = "GLOBAL";
+    if (currency === "INR" || (!currency && country === "IN")) {
+      key = "IN";
+    } else if (currency === "GBP" || (!currency && country === "GB")) {
+      key = "GB";
+    } else if (currency === "EUR" || (!currency && EU_COUNTRIES.has(country))) {
+      key = "EU";
+    } else if (PPP_COUNTRIES.has(country)) {
+      key = "PPP";
+    }
+
+    const table = PRICING_TABLES[key];
+    return {
+      status: "ok",
+      country,
+      detected_country: country,
+      region_tier: table.region_tier,
+      currency: table.currency,
+      symbol: table.symbol,
+      is_ppp: table.is_ppp,
+      provider: table.provider,
+      offers: table.offers,
+      claim_url: `${DEFAULT_EDGE_BASE}/claim`,
+      source: "offline",
+    };
+  }
+
+  function selectCodeForPricing(data) {
+    const tier = String(data?.region_tier || "").toUpperCase();
+    if (tier === "IN" || data?.currency === "INR") return "IN";
+    if (tier === "GB" || data?.currency === "GBP") return "GB";
+    if (tier === "EU" || data?.currency === "EUR") return "DE";
+    if (tier === "PPP" || data?.is_ppp) return "BR";
+    return "US";
+  }
+
+  function regionLabelForPricing(data) {
+    const tier = String(data?.region_tier || "").toUpperCase();
+    return PRICING_TABLES[tier]?.label || "United States / Global";
+  }
+
+  function applyPricingToDom(pricing, edgeBase) {
+    if (!pricing || !pricing.offers) return;
+
+    for (const offerId of ["creator", "pro", "guided"]) {
+      const offer = pricing.offers[offerId];
+      if (!offer) continue;
+      document.querySelectorAll(`[data-price-offer="${offerId}"]`).forEach((el) => {
+        el.textContent = offer.display;
+      });
+    }
+
+    const creatorDisplay = pricing.offers.creator?.display || "$4.99";
+    const proDisplay = pricing.offers.pro?.display || "$12.99";
+
+    document.querySelectorAll("[data-trial-step-copy]").forEach((el) => {
+      el.textContent =
+        `When your 3 active hours are up, unlock unlimited Music & Screen Sync once with Creator Pass (${creatorDisplay}) or Pro Lifetime (${proDisplay}). Zero monthly fees.`;
+    });
+
+    document.querySelectorAll("[data-price-starting]").forEach((el) => {
+      el.textContent = creatorDisplay;
+    });
+
+    document.querySelectorAll("[data-checkout-offer]").forEach((el) => {
+      const offerId = el.getAttribute("data-checkout-offer");
+      if (!offerId) return;
+      const url = new URL(`${edgeBase}/api/checkout/session`);
+      url.searchParams.set("offer", offerId);
+      if (pricing.country) url.searchParams.set("country", pricing.country);
+      if (pricing.currency) url.searchParams.set("currency", pricing.currency);
+      url.searchParams.set("redirect", "1");
+      el.setAttribute("href", url.toString());
+    });
+
+    const selectEl = document.getElementById("countryCurrencySelect");
+    if (selectEl) {
+      const targetCode = selectCodeForPricing(pricing);
+      if (selectEl.value !== targetCode) {
+        selectEl.value = targetCode;
+      }
+    }
+
+    const noteEl = document.getElementById("pricingGeoNote");
+    if (noteEl) {
+      const providerLabel = PROVIDER_LABELS[pricing.provider] || "Secure Checkout";
+      const regionLabel = regionLabelForPricing(pricing);
+      noteEl.textContent = `Showing ${regionLabel} pricing (${pricing.currency}) · ${providerLabel}`;
+    }
+  }
+
+  async function fetchEdgeGeoPricing(edgeBase, country, currency) {
+    const url = new URL(`${edgeBase}/api/geo-pricing`);
+    if (country) url.searchParams.set("country", country);
+    if (currency) url.searchParams.set("currency", currency);
+
+    const response = await fetch(url.toString(), {
+      method: "GET",
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) {
+      throw new Error("geo_pricing_unavailable");
+    }
+    const payload = await response.json();
+    if (!payload || payload.status !== "ok" || !payload.offers) {
+      throw new Error("geo_pricing_malformed");
+    }
+    return payload;
+  }
+
+  function showCheckoutDialog(details) {
+    const dialog = document.getElementById("checkoutStatusDialog");
+    if (!dialog) return;
+
+    const titleEl = document.getElementById("checkoutDialogTitle");
+    const summaryEl = document.getElementById("checkoutDialogSummary");
+    const messageEl = document.getElementById("checkoutDialogMessage");
+    const claimEl = document.getElementById("checkoutClaimLink");
+
+    if (titleEl) titleEl.textContent = details.title || "Checkout status";
+    if (summaryEl) summaryEl.textContent = details.summary || "";
+    if (messageEl) messageEl.textContent = details.message || "";
+    if (claimEl && isSafeNavigationUrl(details.claimUrl, true)) {
+      claimEl.setAttribute("href", details.claimUrl);
+    }
+
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  }
+
+  function closeCheckoutDialog() {
+    const dialog = document.getElementById("checkoutStatusDialog");
+    if (!dialog) return;
+    if (typeof dialog.close === "function" && dialog.open) {
+      dialog.close();
+    } else {
+      dialog.removeAttribute("open");
+    }
+  }
+
+  async function initPricing() {
+    const { edgeBase, hasExplicitEdgeOverride, isLoopback, params } = resolveEdgeConfig();
+    const initialCountry = sanitizeCountry(params.get("country"));
+    const initialCurrency = sanitizeCurrency(params.get("currency"));
+
+    let activePricing = buildOfflinePricing(initialCountry, initialCurrency);
+    applyPricingToDom(activePricing, edgeBase);
+
+    const shouldCallEdge = !isLoopback || hasExplicitEdgeOverride;
+    if (shouldCallEdge) {
+      try {
+        activePricing = await fetchEdgeGeoPricing(edgeBase, initialCountry, initialCurrency);
+        applyPricingToDom(activePricing, edgeBase);
+      } catch {
+        // Keep offline deterministic fallback silently with zero console errors.
+      }
+    }
+
+    const selectEl = document.getElementById("countryCurrencySelect");
+    if (selectEl) {
+      selectEl.addEventListener("change", async () => {
+        const selectedOption = selectEl.selectedOptions && selectEl.selectedOptions[0];
+        const country = sanitizeCountry(selectEl.value) || "US";
+        const currency = sanitizeCurrency(selectedOption?.dataset?.currency);
+
+        activePricing = buildOfflinePricing(country, currency);
+        applyPricingToDom(activePricing, edgeBase);
+
+        if (shouldCallEdge) {
+          try {
+            activePricing = await fetchEdgeGeoPricing(edgeBase, country, currency);
+            applyPricingToDom(activePricing, edgeBase);
+          } catch {
+            // Keep offline deterministic fallback silently with zero console errors.
+          }
+        }
+      });
+    }
+
+    const closeBtn = document.getElementById("checkoutDialogClose");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeCheckoutDialog);
+    }
+
+    const dialog = document.getElementById("checkoutStatusDialog");
+    if (dialog) {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+          closeCheckoutDialog();
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-checkout-offer]").forEach((el) => {
+      el.addEventListener("click", async (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        event.preventDefault();
+
+        const offerId = el.getAttribute("data-checkout-offer");
+        if (!offerId || !["creator", "pro", "guided"].includes(offerId)) return;
+
+        const offerInfo = activePricing.offers?.[offerId];
+        const offerName = offerInfo?.name || offerId;
+        const displayPrice = offerInfo?.display || "";
+        const currency = activePricing.currency || "USD";
+        const country = activePricing.country || "US";
+        const provider = activePricing.provider || "auto";
+        const fallbackClaim = activePricing.claim_url || `${edgeBase}/claim`;
+
+        if (!shouldCallEdge) {
+          showCheckoutDialog({
+            title: `${offerName} checkout`,
+            summary: `${offerName} — ${displayPrice} (${currency}) · ${PROVIDER_LABELS[provider] || provider}`,
+            message:
+              "Live payment checkout links are configured on the production AuraSynk edge worker. If you already completed payment, open the License Claim Portal below using your Order ID or Transaction ID.",
+            claimUrl: fallbackClaim,
+          });
+          return;
+        }
+
+        el.setAttribute("aria-busy", "true");
+        try {
+          const response = await fetch(`${edgeBase}/api/checkout/session`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({ offer: offerId, country, currency, provider }),
+          });
+
+          const payload = response.ok ? await response.json().catch(() => null) : null;
+          if (payload && payload.configured && isSafeNavigationUrl(payload.checkout_url, isLoopback)) {
+            window.location.assign(payload.checkout_url);
+            return;
+          }
+
+          const resolvedProvider = payload?.provider || provider;
+          const resolvedDisplay = payload?.pricing?.display || displayPrice;
+          const resolvedCurrency = payload?.pricing?.currency || currency;
+          const resolvedClaim = payload?.claim_url || fallbackClaim;
+          const serverMessage =
+            payload?.message ||
+            "Checkout link for this region is not configured on this environment yet. If you already completed payment, claim your license key below.";
+
+          showCheckoutDialog({
+            title: `${offerName} checkout`,
+            summary: `${offerName} — ${resolvedDisplay} (${resolvedCurrency}) · ${PROVIDER_LABELS[resolvedProvider] || resolvedProvider}`,
+            message: serverMessage,
+            claimUrl: resolvedClaim,
+          });
+        } catch {
+          showCheckoutDialog({
+            title: `${offerName} checkout`,
+            summary: `${offerName} — ${displayPrice} (${currency})`,
+            message:
+              "Unable to reach the checkout service right now. You can retry in a moment or claim an existing purchase below.",
+            claimUrl: fallbackClaim,
+          });
+        } finally {
+          el.removeAttribute("aria-busy");
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPricing, { once: true });
+  } else {
+    initPricing();
+  }
+})();

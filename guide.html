@@ -41,8 +41,9 @@
           <h2>1. Install and launch AuraSynk Studio</h2>
           <p>Run <strong>AuraSynk-2.2.0-beta-Setup.exe</strong>. No manual extraction or admin prompt needed. Accept the EULA and Photosensitive Notice, click Install, and Studio opens when done. (Prefer a portable folder or the standalone demo runner? Both are on the <a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">release page</a>.)</p>
           <div class="guide-callout">
-            <h3>First launch tip (unsigned beta)</h3>
-            <p>Since this beta installer is not code-signed yet, Windows SmartScreen may ask before running it. You can check the SHA-256 hash on the <a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">release page</a>, then click <strong>More info → Run anyway</strong>.</p>
+            <h3>Verify your installer before opening</h3>
+            <p>Since direct beta downloads are unsigned while Microsoft Store review completes, Windows SmartScreen may ask before opening. Compare your download's SHA-256 hash against the <a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">release checksums</a>, then click <strong>More info → Run anyway</strong>:</p>
+            <p><code>Get-FileHash "$env:USERPROFILE\Downloads\AuraSynk-2.2.0-beta-Setup.exe" -Algorithm SHA256</code></p>
           </div>
         </section>
 
@@ -65,13 +66,13 @@
 
         <section id="upgrade">
           <h2>4. Ready to unlock unlimited sync?</h2>
-          <p>Once your 3 active hours finish, bulb sync pauses cleanly until you enter a one-time license key in <strong>Settings → Advanced</strong>:</p>
+          <p>Once your 3 active hours finish, bulb sync pauses cleanly until you enter a one-time license key in <strong>Settings → Advanced</strong> (with localized regional pricing at checkout via Razorpay in India or Dodo Payments / Paddle globally):</p>
           <ul>
-            <li><strong>Creator Pass (₹299 India / $4.99 Global):</strong> Up to 2 household PCs, up to 4 bulbs, unlimited Music &amp; Video Sync, plus the upcoming <em>After Hours</em> Scene Pack and 10,000 Cloud Choreography frames.</li>
-            <li><strong>Pro Lifetime (₹799 India / $12.99 Global):</strong> Up to 3 household PCs, up to 12 shared bulbs, all current and upcoming Scene Packs, 50,000 Cloud Choreography frames, and priority updates.</li>
-            <li><strong>Guided Setup (₹999 India / $19 Global):</strong> Pro Lifetime plus a live 1-on-1 setup session to pair tricky bulbs.</li>
+            <li><strong>Creator Pass (₹299 India / $4.99 Global):</strong> Up to 2 household Windows PCs, unlimited Music Sync &amp; Video &amp; Screen Sync across your paired bulbs, all 4 Music Looks, all 4 Video Vibes, and included <em>After Hours</em> bonus starter cues.</li>
+            <li><strong>Pro Lifetime (₹799 India / $12.99 Global):</strong> Everything in Creator Pass across up to 3 household Windows PCs with same-home bulb handoff and priority DSP &amp; video tuning updates.</li>
+            <li><strong>Guided Setup (₹999 India / $19.00 Global):</strong> Everything in Pro Lifetime across up to 3 household Windows PCs plus a live 1-on-1 onboarding &amp; bulb setup session.</li>
           </ul>
-          <p>Already purchased? Grab your license key anytime from the <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Self-Serve License Claim Portal</a> using your checkout email or phone number.</p>
+          <p>Already purchased? Grab your license key anytime from the <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Self-Serve License Claim Portal</a> using your checkout email, phone number, Order ID, Payment ID, or Transaction ID.</p>
           <a class="guide-action" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Claim Purchased License Key <span aria-hidden="true">↗</span></a>
         </section>
 

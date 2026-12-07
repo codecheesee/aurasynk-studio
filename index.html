@@ -43,7 +43,7 @@
   }
   </script>
 </head>
-<body>
+<body data-edge-base="https://aura-edge-ingest-prod.n-gorai098.workers.dev">
   <svg xmlns="http://www.w3.org/2000/svg" class="icon-defs" aria-hidden="true" focusable="false">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
     <symbol id="i-down-right" viewBox="0 0 24 24"><path d="m5 5 13 13m0-10v10H8"/></symbol>
@@ -89,7 +89,7 @@
           </div>
           <div class="trial-step">
             <span class="step-num">03</span>
-            <div><strong>Pay once if you keep it</strong><p>When your 3 active hours are up, grab Creator Pass (₹299 / $4.99) or Pro Lifetime (₹799 / $12.99) once. Zero monthly fees.</p></div>
+            <div><strong>Pay once if you keep it</strong><p data-trial-step-copy>When your 3 active hours are up, unlock unlimited Music &amp; Screen Sync once with Creator Pass (₹299 / $4.99) or Pro Lifetime (₹799 / $12.99). Zero monthly fees.</p></div>
           </div>
         </div>
       </div>
@@ -98,44 +98,69 @@
     <section class="pricing-section wrap" id="pricing" aria-labelledby="pricing-title">
       <div class="section-head">
         <h2 id="pricing-title">3 active hours free. Pay once after<span aria-hidden="true">.</span></h2>
-        <p>Run AuraSynk on your actual bulbs for 3 full hours of playback first. If it earns a spot on your desk, buy it once instead of paying a yearly subscription.</p>
+        <p>Run AuraSynk on your actual bulbs for 3 full hours of Music &amp; Screen Sync first. If it earns a spot on your desk, buy a household pass once instead of a yearly subscription.</p>
+      </div>
+      <div class="pricing-toolbar">
+        <div class="pricing-region-control">
+          <label for="countryCurrencySelect">Region &amp; currency</label>
+          <select id="countryCurrencySelect" name="region" aria-label="Select region and currency">
+            <option value="IN" data-currency="INR">India (INR ₹)</option>
+            <option value="US" data-currency="USD">United States / Global (USD $)</option>
+            <option value="GB" data-currency="GBP">United Kingdom (GBP £)</option>
+            <option value="DE" data-currency="EUR">Europe / Eurozone (EUR €)</option>
+            <option value="BR" data-currency="USD">Emerging / PPP Markets (USD $)</option>
+          </select>
+        </div>
+        <span class="pricing-geo-note" id="pricingGeoNote" aria-live="polite">Regional pricing · Pay once, zero subscription</span>
       </div>
       <div class="price-grid">
         <article class="price-card">
-          <span class="price-tier">3-Hour Trial</span>
+          <span class="price-tier">Free 3-Hour Trial</span>
           <strong class="price-amt">₹0 / $0</strong>
-          <p class="price-sub">3 active hours on this PC &amp; bulb · No account needed</p>
+          <p class="price-sub">3 active hours on this PC &amp; bulbs · No account needed</p>
           <ul>
             <li>Full Studio installer + 30s Smart Life QR pairing</li>
-            <li>Direct Windows audio sync and Video &amp; Screen Sync</li>
+            <li>3 active hours of Music Sync &amp; Video &amp; Screen Sync</li>
             <li>Built-in 44s Demo Track to check response right away</li>
-            <li>Bulb output pauses after 3h while screen preview stays free</li>
+            <li>On-screen preview, 4 Looks &amp; Saved Moments stay free</li>
           </ul>
           <a class="price-btn" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.1/AuraSynk-2.2.0-beta-Setup.exe">Download Installer (.exe)</a>
         </article>
         <article class="price-card featured">
-          <span class="price-tier">Creator Pass · Starter</span>
-          <strong class="price-amt">₹299 / $4.99</strong>
-          <p class="price-sub">One-time · Up to 2 home PCs · Up to 4 bulbs</p>
+          <span class="price-tier">Creator Pass</span>
+          <strong class="price-amt" data-price-offer="creator">₹299 / $4.99</strong>
+          <p class="price-sub">One-time · Up to 2 household Windows PCs</p>
           <ul>
-            <li>Unlimited Music Sync &amp; Video &amp; Screen Sync on Windows 11</li>
-            <li>Use your own media apps, movies, games, and local audio files</li>
-            <li>Includes the upcoming <em>After Hours</em> Scene Pack (3 broadcast cues)</li>
-            <li>10,000 Cloud Choreography frames as cloud cues roll out</li>
+            <li>Unlimited Music Sync &amp; Video &amp; Screen Sync across paired bulbs</li>
+            <li>All 4 Music Looks, 4 Video Vibes, black-bar crop &amp; flashbang guard</li>
+            <li>Use your own music apps, movies, games, and local audio files</li>
+            <li>Saved Moments library + included <em>After Hours</em> bonus starter cues</li>
           </ul>
-          <a class="price-btn primary" href="./guide.html#upgrade">Get Creator Pass</a>
+          <a class="price-btn primary" data-checkout-offer="creator" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/api/checkout/session?offer=creator&amp;redirect=1">Get Creator Pass</a>
         </article>
         <article class="price-card">
-          <span class="price-tier">Pro Lifetime · Full Home</span>
-          <strong class="price-amt">₹799 / $12.99</strong>
-          <p class="price-sub">One-time · Up to 3 home PCs · Up to 12 shared bulbs</p>
+          <span class="price-tier">Pro Lifetime</span>
+          <strong class="price-amt" data-price-offer="pro">₹799 / $12.99</strong>
+          <p class="price-sub">One-time · Up to 3 household Windows PCs</p>
           <ul>
-            <li>One household key active across up to 3 Windows PCs</li>
-            <li>All current and upcoming Scene Packs unlocked as they ship</li>
-            <li>50,000 Cloud Choreography frames plus priority updates</li>
-            <li>Optional Guided 1-on-1 Bulb Setup bundle (₹999 / $19)</li>
+            <li>Everything in Creator Pass across up to 3 household Windows PCs</li>
+            <li>Same-home bulb handoff (Stop sync on PC #1, Start on PC #2)</li>
+            <li>Priority DSP &amp; video color tuning updates as Studio evolves</li>
+            <li>Included <em>After Hours</em> bonus starter cues + full Moments library</li>
           </ul>
-          <a class="price-btn" href="./guide.html#upgrade">See Pro Details</a>
+          <a class="price-btn" data-checkout-offer="pro" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/api/checkout/session?offer=pro&amp;redirect=1">Get Pro Lifetime</a>
+        </article>
+        <article class="price-card">
+          <span class="price-tier">Guided Setup</span>
+          <strong class="price-amt" data-price-offer="guided">₹999 / $19.00</strong>
+          <p class="price-sub">One-time · Up to 3 household Windows PCs + 1-on-1 setup</p>
+          <ul>
+            <li>Everything in Pro Lifetime across up to 3 household Windows PCs</li>
+            <li>Live 1-on-1 onboarding &amp; Smart Life QR pairing session</li>
+            <li>2.4 GHz Wi-Fi &amp; LAN bulb discovery troubleshooting</li>
+            <li>Room bulb mapping &amp; Video screen-zone calibration</li>
+          </ul>
+          <a class="price-btn" data-checkout-offer="guided" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/api/checkout/session?offer=guided&amp;redirect=1">Get Guided Setup</a>
         </article>
       </div>
     </section>
@@ -146,22 +171,22 @@
         <article class="look">
           <div class="look-print concert"></div>
           <span class="look-name">Concert</span><span class="look-desc">Hard bass hits and crisp stage flashes</span>
-          <a class="recipe" href="./presets/concert.aurasynk.json" download aria-label="Download Midnight Dance Beat preset">Download preset <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="recipe" href="./presets/concert.aurasynk.json" download aria-label="Download Concert preset">Download preset <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
         </article>
         <article class="look">
           <div class="look-print chill"></div>
           <span class="look-name">Chill</span><span class="look-desc">Slower, softer shifts for lo-fi and late nights</span>
-          <a class="recipe" href="./presets/chill.aurasynk.json" download aria-label="Download Lofi Study Session preset">Download preset <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="recipe" href="./presets/chill.aurasynk.json" download aria-label="Download Chill preset">Download preset <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
         </article>
         <article class="look">
           <div class="look-print neon"></div>
           <span class="look-name">Neon</span><span class="look-desc">High-contrast cyan and magenta palettes</span>
-          <a class="recipe" href="./presets/neon.aurasynk.json" download aria-label="Download Cyber Arcade Run preset">Download preset <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="recipe" href="./presets/neon.aurasynk.json" download aria-label="Download Neon preset">Download preset <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
         </article>
         <article class="look">
           <div class="look-print natural"></div>
           <span class="look-name">Natural</span><span class="look-desc">Clean transitions that track vocals and beat timing</span>
-          <a class="recipe" href="./presets/natural.aurasynk.json" download aria-label="Download Warm Sunset Living preset">Download preset <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="recipe" href="./presets/natural.aurasynk.json" download aria-label="Download Natural preset">Download preset <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
         </article>
       </div>
     </section>
@@ -187,9 +212,9 @@
         <details><summary>Does Video &amp; Screen Sync work with Netflix, anime, or games?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Games, YouTube, media players, and most streams mirror live screen colors straight to your bulbs, with automatic black-bar cropping and flashbang protection. If a DRM app blanks out captured frames, AuraSynk switches automatically to cinema audio lighting until normal frames return.</p></details>
         <details><summary>How fast is it to connect Smart Life or Tuya bulbs?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Around 30 seconds. Open Smart Life on your phone → Me → Settings → Account and Security → User Code. Paste that code under <strong>Lights → Add light → Quick Smart Life QR (30s)</strong>, scan once, and AuraSynk pulls your keys and Wi-Fi IPs without a Tuya Developer account.</p></details>
         <details><summary>Do I have to create an account? What leaves my PC?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No sign-up needed. Your audio, screen pixels, and Tuya bulb keys stay on your PC. Only a hashed machine and bulb signature goes out to track your 3-hour trial balance and validate paid keys.</p></details>
-        <details><summary>What are Scene Packs and Cloud Choreography frames?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Creator Pass and Pro Lifetime include upcoming timed lighting scenes (such as the <em>After Hours</em> pack) and beat-synced cloud cues delivered into Aura Moments as they ship.</p></details>
+        <details><summary>What is included with Creator Pass, Pro Lifetime, and Guided Setup?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Every paid tier unlocks unlimited Music Sync and Video &amp; Screen Sync across your paired Tuya/Smart Life bulbs with zero monthly fees, plus the included <em>After Hours</em> bonus starter cues for Aura Moments. Creator Pass covers up to 2 household Windows PCs, Pro Lifetime covers up to 3 household Windows PCs with priority tuning updates, and Guided Setup adds a live 1-on-1 onboarding session.</p></details>
         <details><summary>How does a 3-PC Pro key share bulbs at home?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>A multi-PC license covers PCs in the same household, like a desk PC, laptop, and living-room PC. Smart bulbs accept one active controller at a time, so clicking <strong>Stop sync</strong> on one PC lets another click <strong>Start sync</strong> and take over immediately.</p></details>
-        <details><summary>Why choose this over Philips Hue Sync or SignalRGB?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hue Sync locks you into expensive bridge and HDMI box hardware, and SignalRGB Pro charges $49.99 every year. AuraSynk runs straight over Wi-Fi on affordable Tuya bulbs you probably already own, for a single one-time payment starting at ₹299 / $4.99.</p></details>
+        <details><summary>Why choose this over Philips Hue Sync or SignalRGB?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hue Sync locks you into expensive bridge and HDMI box hardware, and SignalRGB Pro charges $49.99 every year. AuraSynk runs straight over Wi-Fi on affordable Tuya bulbs you probably already own, for a single one-time payment starting at <span data-price-starting>₹299 / $4.99</span>.</p></details>
       </div>
     </section>
   </main>
@@ -197,5 +222,18 @@
     <a class="brand" href="./" aria-label="AuraSynk home"><img src="./assets/mark.svg" alt="" width="23" height="23">AuraSynk</a>
     <nav aria-label="Footer"><a href="./guide.html">Setup guide</a><a href="./terms.html">Terms &amp; Privacy</a><a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1">Releases</a><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Feedback</a><a href="https://github.com/codecheesee/aurasynk-studio">GitHub</a></nav>
   </footer>
+  <dialog id="checkoutStatusDialog" class="checkout-dialog" aria-labelledby="checkoutDialogTitle">
+    <div class="checkout-dialog-inner">
+      <h2 id="checkoutDialogTitle">Checkout status</h2>
+      <p class="checkout-dialog-summary" id="checkoutDialogSummary"></p>
+      <p class="checkout-dialog-message" id="checkoutDialogMessage"></p>
+      <div class="checkout-dialog-actions">
+        <a class="price-btn primary" id="checkoutClaimLink" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Open License Claim Portal</a>
+        <a class="price-btn" href="./guide.html">Setup Guide</a>
+        <button type="button" class="price-btn" id="checkoutDialogClose">Close</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="./pricing.js" defer></script>
 </body>
 </html>
