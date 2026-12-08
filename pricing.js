@@ -222,9 +222,23 @@
     return "US";
   }
 
-  function buildOfflinePricing(countryInput, currencyInput) {
+  const TRACE_CACHE_KEY = "aurasynk_cf_trace_country";
+
+  function isCloudflarePagesHost(hostname) {
+    const host = String(hostname || "").trim().toLowerCase();
+    return host === "aurasynk.pages.dev" || host.endsWith(".pages.dev");
+  }
+
+  function parseTraceCountry(traceText) {
+    if (typeof traceText !== "string") return "";
+    const match = traceText.match(/(?:^|\r?\n)loc=([A-Za-z]{2})(?:\r?\n|$)/);
+    return match ? sanitizeCountry(match[1]) : "";
+  }
+
+  function buildOfflinePricing(countryInput, currencyInput, edgeBase) {
     const country = sanitizeCountry(countryInput) || detectOfflineCountry();
     const currency = sanitizeCurrency(currencyInput);
+    const resolvedEdgeBase = edgeBase || DEFAULT_EDGE_BASE;
 
     let key = "GLOBAL";
     if (currency === "INR" || (!currency && country === "IN")) {
@@ -248,7 +262,7 @@
       is_ppp: table.is_ppp,
       provider: table.provider,
       offers: table.offers,
-      claim_url: `${DEFAULT_EDGE_BASE}/claim`,
+      claim_url: `${resolvedEdgeBase}/claim`,
       source: "offline",
     };
   }
@@ -336,6 +350,36 @@
     }
   }
 
+  async function detectCloudflareTraceCountry() {
+    try {
+      const cached = window.sessionStorage?.getItem(TRACE_CACHE_KEY);
+      const cleanCached = sanitizeCountry(cached);
+      if (cleanCached) return cleanCached;
+    } catch {
+      // Ignore storage errors in restricted environments.
+    }
+
+    const response = await fetchWithTimeout(
+      "/cdn-cgi/trace",
+      {
+        method: "GET",
+        cache: "no-store",
+      },
+      2500
+    );
+    if (!response.ok) return "";
+    const traceText = await response.text();
+    const country = parseTraceCountry(traceText);
+    if (country) {
+      try {
+        window.sessionStorage?.setItem(TRACE_CACHE_KEY, country);
+      } catch {
+        // Ignore storage errors in restricted environments.
+      }
+    }
+    return country;
+  }
+
   async function fetchEdgeGeoPricing(edgeBase, country, currency) {
     const url = new URL(`${edgeBase}/api/geo-pricing`);
     if (country) url.searchParams.set("country", country);
@@ -393,38 +437,53 @@
     const initialCountry = sanitizeCountry(params.get("country"));
     const initialCurrency = sanitizeCurrency(params.get("currency"));
 
-    let activePricing = buildOfflinePricing(initialCountry, initialCurrency);
+    let userSelectedRegion = false;
+    let edgeMorProvider = "";
+    let activePricing = buildOfflinePricing(initialCountry, initialCurrency, edgeBase);
     applyPricingToDom(activePricing, edgeBase);
 
-    const shouldCallEdge = !isLoopback || hasExplicitEdgeOverride;
-    if (shouldCallEdge) {
-      try {
-        activePricing = await fetchEdgeGeoPricing(edgeBase, initialCountry, initialCurrency);
-        applyPricingToDom(activePricing, edgeBase);
-      } catch {
-        // Keep offline deterministic fallback silently with zero console errors.
-      }
-    }
+    const shouldCallCheckout = !isLoopback || hasExplicitEdgeOverride;
+    const isPagesHost = isCloudflarePagesHost(window.location.hostname);
 
     const selectEl = document.getElementById("countryCurrencySelect");
     if (selectEl) {
-      selectEl.addEventListener("change", async () => {
+      selectEl.addEventListener("change", () => {
+        userSelectedRegion = true;
         const selectedOption = selectEl.selectedOptions && selectEl.selectedOptions[0];
         const country = sanitizeCountry(selectEl.value) || "US";
         const currency = sanitizeCurrency(selectedOption?.dataset?.currency);
 
-        activePricing = buildOfflinePricing(country, currency);
-        applyPricingToDom(activePricing, edgeBase);
-
-        if (shouldCallEdge) {
-          try {
-            activePricing = await fetchEdgeGeoPricing(edgeBase, country, currency);
-            applyPricingToDom(activePricing, edgeBase);
-          } catch {
-            // Keep offline deterministic fallback silently with zero console errors.
-          }
+        activePricing = buildOfflinePricing(country, currency, edgeBase);
+        if (edgeMorProvider && activePricing.currency !== "INR") {
+          activePricing.provider = edgeMorProvider;
         }
+        applyPricingToDom(activePricing, edgeBase);
       });
+    }
+
+    if (hasExplicitEdgeOverride) {
+      try {
+        const edgePricing = await fetchEdgeGeoPricing(edgeBase, initialCountry, initialCurrency);
+        if (edgePricing.currency !== "INR" && edgePricing.provider) {
+          edgeMorProvider = edgePricing.provider;
+        }
+        if (!userSelectedRegion) {
+          activePricing = edgePricing;
+          applyPricingToDom(activePricing, edgeBase);
+        }
+      } catch {
+        // Keep offline deterministic fallback silently with zero console errors.
+      }
+    } else if (!isLoopback && isPagesHost && !initialCountry) {
+      try {
+        const traceCountry = await detectCloudflareTraceCountry();
+        if (traceCountry && !userSelectedRegion) {
+          activePricing = buildOfflinePricing(traceCountry, initialCurrency, edgeBase);
+          applyPricingToDom(activePricing, edgeBase);
+        }
+      } catch {
+        // Keep offline deterministic fallback silently with zero console errors.
+      }
     }
 
     const closeBtn = document.getElementById("checkoutDialogClose");
@@ -459,7 +518,7 @@
         const provider = activePricing.provider || "auto";
         const fallbackClaim = activePricing.claim_url || `${edgeBase}/claim`;
 
-        if (!shouldCallEdge) {
+        if (!shouldCallCheckout) {
           showCheckoutDialog({
             title: `${offerName} checkout`,
             summary: `${offerName} — ${displayPrice} (${currency}) · ${PROVIDER_LABELS[provider] || provider}`,
