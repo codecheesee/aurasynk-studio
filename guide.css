@@ -2,7 +2,7 @@
 .guide-width { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .guide-skip { position: absolute; inset: 8px auto auto 8px; z-index: 5; translate: 0 -180%; background: white; color: #19171a; padding: 12px; }
 .guide-skip:focus { translate: 0 0; }
-.guide-nav, .guide-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 78px; }
+.guide-nav, .guide-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; min-height: 78px; }
 .guide-nav { border-bottom: 1px solid #36343b; }
 .field-guide a { color: #dfd4ff; text-underline-offset: 4px; }
 .field-guide a:hover { color: white; }
