@@ -5,7 +5,7 @@ You bring the lights. AuraSynk handles the sync on Windows 11, pairing Tuya / Sm
 - [Public website & 3-hour trial download](https://codecheesee.github.io/aurasynk-studio/)
 - [30-Second Smart Life QR Setup Guide](https://codecheesee.github.io/aurasynk-studio/guide.html)
 - [Terms, Privacy & Photosensitive Safety Notice](https://codecheesee.github.io/aurasynk-studio/terms.html)
-- [Download AuraSynk Studio Installer (`AuraSynk-2.2.0-beta-Setup.exe`)](https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1)
+- [Download AuraSynk Studio Installer (`AuraSynk-2.2.0-beta-Setup.exe`)](https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.2)
 
 Try the **Free 3-Hour Trial** (`₹0 / $0 / £0 / €0`) on your real bulbs across Music Sync, Video & Screen Sync (Auto-PiP YouTube follow, vertical 9:16 Shorts/Reels mode, black-bar cropping, bottom subtitle guard, gaming static HUD mask, flashbang guard, and DRM audio fallback), and the 44-second Demo Track (no account needed). Unlock unlimited sync once via Razorpay (India) or Dodo Payments (Global) with 14-day rolling offline support and online seat release at `/claim`:
 

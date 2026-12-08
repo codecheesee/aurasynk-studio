@@ -70,7 +70,7 @@ async function main() {
       return row[1] === `127.0.0.1:${port}` && row[2] === '0.0.0.0:0' && row.at(-1) === String(proc.pid);
     }), 'The verified executable must own the loopback listener');
     const state = await fetch(base + '/api/studio_state').then(response => response.json());
-    assert.equal(state.version, '2.2.0-beta.1');
+    assert.equal(state.version, '2.2.0-beta.2');
     assert.deepEqual(state.devices, []);
     assert.equal(state.preferences.ai_choreography_enabled, false);
     assert.equal(state.preferences.song_context_enabled, false);
