@@ -7,4 +7,8 @@ You bring the lights. AuraSynk handles the sync on Windows 11, pairing Tuya / Sm
 - [Terms, Privacy & Photosensitive Safety Notice](https://codecheesee.github.io/aurasynk-studio/terms.html)
 - [Download AuraSynk Studio Installer (`AuraSynk-2.2.0-beta-Setup.exe`)](https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.1)
 
-Try the **Free 3-Hour Trial** (`₹0 / $0`) on your real bulbs across Music Sync, Video & Screen Sync, and the 44-second Demo Track (no account needed). Unlock unlimited Music & Screen Sync once with localized regional pricing across **Creator Pass (₹299 / $4.99, up to 2 household PCs)**, **Pro Lifetime (₹799 / $12.99, up to 3 household PCs)**, or **Guided Setup (₹999 / $19.00, up to 3 household PCs + 1-on-1 setup)**.
+Try the **Free 3-Hour Trial** (`₹0 / $0 / £0 / €0`) on your real bulbs across Music Sync, Video & Screen Sync (Auto-PiP YouTube follow, vertical 9:16 Shorts/Reels mode, black-bar cropping, bottom subtitle guard, gaming static HUD mask, flashbang guard, and DRM audio fallback), and the 44-second Demo Track (no account needed). Unlock unlimited sync once via Razorpay (India) or Dodo Payments (Global) with 14-day rolling offline support and online seat release at `/claim`:
+
+- **Creator Pass** (up to 2 household PCs): `₹299` INR · `$4.99` USD · `£3.99` GBP · `€4.49` EUR · `$2.99` PPP
+- **Pro Lifetime** (up to 3 household PCs): `₹799` INR · `$12.99` USD · `£9.99` GBP · `€11.99` EUR · `$7.99` PPP
+- **Guided Setup** (up to 3 household PCs + 1-on-1 setup): `₹999` INR · `$19.00` USD · `£14.99` GBP · `€17.99` EUR · `$11.99` PPP

@@ -137,6 +137,13 @@
     },
   };
 
+  const CURRENCY_SYMBOLS = {
+    INR: "₹",
+    USD: "$",
+    GBP: "£",
+    EUR: "€",
+  };
+
   const PROVIDER_LABELS = {
     razorpay: "Razorpay (UPI, Cards & NetBanking)",
     dodo: "Dodo Payments (Global Card & Local Checkout)",
@@ -273,13 +280,19 @@
 
     const creatorDisplay = pricing.offers.creator?.display || "$4.99";
     const proDisplay = pricing.offers.pro?.display || "$12.99";
+    const symbol = pricing.symbol || CURRENCY_SYMBOLS[pricing.currency] || "$";
+    const freeDisplay = `${symbol}0`;
+
+    document.querySelectorAll("[data-free-price]").forEach((el) => {
+      el.textContent = freeDisplay;
+    });
 
     document.querySelectorAll("[data-trial-step-copy]").forEach((el) => {
       el.textContent =
         `When your 3 active hours are up, unlock unlimited Music & Screen Sync once with Creator Pass (${creatorDisplay}) or Pro Lifetime (${proDisplay}). Zero monthly fees.`;
     });
 
-    document.querySelectorAll("[data-price-starting]").forEach((el) => {
+    document.querySelectorAll("[data-starting-price], [data-price-starting]").forEach((el) => {
       el.textContent = creatorDisplay;
     });
 
@@ -310,12 +323,25 @@
     }
   }
 
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 5500) {
+    if (typeof AbortController === "undefined") {
+      return fetch(url, options);
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function fetchEdgeGeoPricing(edgeBase, country, currency) {
     const url = new URL(`${edgeBase}/api/geo-pricing`);
     if (country) url.searchParams.set("country", country);
     if (currency) url.searchParams.set("currency", currency);
 
-    const response = await fetch(url.toString(), {
+    const response = await fetchWithTimeout(url.toString(), {
       method: "GET",
       headers: { Accept: "application/json" },
     });
@@ -446,7 +472,7 @@
 
         el.setAttribute("aria-busy", "true");
         try {
-          const response = await fetch(`${edgeBase}/api/checkout/session`, {
+          const response = await fetchWithTimeout(`${edgeBase}/api/checkout/session`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
