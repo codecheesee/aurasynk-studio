@@ -1,7 +1,7 @@
 {
   "version": "2.2.0-beta.2",
   "url": "https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.2/AuraSynk-2.2.0-beta-Setup.exe",
-  "sha256": "8857b767b5ec995fa85cc7a776abfe5ee6f927c5182675a55e2c2c613972101b",
+  "sha256": "1e12214afa96065efaa7a19d9f3d8c341284641a83abff6b0f549df058ac7f81",
   "channel": "test",
   "notes": "AuraSynk 2.2.0-beta.2 (test/beta preview channel)."
 }
