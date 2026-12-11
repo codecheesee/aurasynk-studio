@@ -39,6 +39,12 @@
     "Europe/Nicosia": "CY",
     "Europe/Malta": "MT",
     "Atlantic/Canary": "ES",
+    "Australia/Sydney": "AU",
+    "Australia/Melbourne": "AU",
+    "Asia/Tokyo": "JP",
+    "Asia/Singapore": "SG",
+    "America/Toronto": "CA",
+    "America/Vancouver": "CA",
     "America/Sao_Paulo": "BR",
     "America/Mexico_City": "MX",
     "America/Argentina/Buenos_Aires": "AR",
@@ -73,10 +79,9 @@
       is_ppp: false,
       provider: "razorpay",
       selectCode: "IN",
+      taxNote: "incl. GST",
       offers: {
-        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 29900, amount: 299, display: "₹299", currency: "INR" },
-        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 79900, amount: 799, display: "₹799", currency: "INR" },
-        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 99900, amount: 999, display: "₹999", currency: "INR" },
+        pro: { id: "pro", name: "AuraSynk Pro", max_devices: 3, amount_minor: 29900, amount: 299, display: "₹299", currency: "INR", tax_inclusive: true, tax_label: "incl. GST" },
       },
     },
     GB: {
@@ -87,10 +92,9 @@
       is_ppp: false,
       provider: "dodo",
       selectCode: "GB",
+      taxNote: "incl. VAT",
       offers: {
-        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 399, amount: 3.99, display: "£3.99", currency: "GBP" },
-        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 999, amount: 9.99, display: "£9.99", currency: "GBP" },
-        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 1499, amount: 14.99, display: "£14.99", currency: "GBP" },
+        pro: { id: "pro", name: "AuraSynk Pro", max_devices: 3, amount_minor: 549, amount: 5.49, display: "£5.49", currency: "GBP", tax_inclusive: true, tax_label: "incl. VAT" },
       },
     },
     EU: {
@@ -101,10 +105,9 @@
       is_ppp: false,
       provider: "dodo",
       selectCode: "DE",
+      taxNote: "incl. VAT",
       offers: {
-        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 449, amount: 4.49, display: "€4.49", currency: "EUR" },
-        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 1199, amount: 11.99, display: "€11.99", currency: "EUR" },
-        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 1799, amount: 17.99, display: "€17.99", currency: "EUR" },
+        pro: { id: "pro", name: "AuraSynk Pro", max_devices: 3, amount_minor: 599, amount: 5.99, display: "€5.99", currency: "EUR", tax_inclusive: true, tax_label: "incl. VAT" },
       },
     },
     PPP: {
@@ -115,10 +118,9 @@
       is_ppp: true,
       provider: "dodo",
       selectCode: "BR",
+      taxNote: "incl. tax",
       offers: {
-        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 299, amount: 2.99, display: "$2.99", currency: "USD" },
-        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 799, amount: 7.99, display: "$7.99", currency: "USD" },
-        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 1199, amount: 11.99, display: "$11.99", currency: "USD" },
+        pro: { id: "pro", name: "AuraSynk Pro", max_devices: 3, amount_minor: 349, amount: 3.49, display: "$3.49", currency: "USD", tax_inclusive: true, tax_label: "incl. tax" },
       },
     },
     GLOBAL: {
@@ -129,10 +131,9 @@
       is_ppp: false,
       provider: "dodo",
       selectCode: "US",
+      taxNote: "tax-excl. in US/CA · tax-incl. in AU/JP/SG",
       offers: {
-        creator: { id: "creator", name: "Creator Pass", max_devices: 2, amount_minor: 499, amount: 4.99, display: "$4.99", currency: "USD" },
-        pro: { id: "pro", name: "Pro Lifetime", max_devices: 3, amount_minor: 1299, amount: 12.99, display: "$12.99", currency: "USD" },
-        guided: { id: "guided", name: "Guided Setup", max_devices: 3, amount_minor: 1900, amount: 19, display: "$19.00", currency: "USD" },
+        pro: { id: "pro", name: "AuraSynk Pro", max_devices: 3, amount_minor: 699, amount: 6.99, display: "$6.99", currency: "USD", tax_inclusive: false, tax_label: "tax-excl. in US/CA · tax-incl. in AU/JP/SG" },
       },
     },
   };
@@ -223,6 +224,7 @@
   }
 
   const TRACE_CACHE_KEY = "aurasynk_cf_trace_country";
+  const REGION_PREF_KEY = "aurasynk_region_pref";
 
   function isCloudflarePagesHost(hostname) {
     const host = String(hostname || "").trim().toLowerCase();
@@ -247,6 +249,8 @@
       key = "GB";
     } else if (currency === "EUR" || (!currency && EU_COUNTRIES.has(country))) {
       key = "EU";
+    } else if (currency === "USD") {
+      key = PPP_COUNTRIES.has(country) ? "PPP" : "GLOBAL";
     } else if (PPP_COUNTRIES.has(country)) {
       key = "PPP";
     }
@@ -281,10 +285,21 @@
     return PRICING_TABLES[tier]?.label || "United States / Global";
   }
 
+  function taxNoteForPricing(data) {
+    const tier = String(data?.region_tier || "").toUpperCase();
+    const country = sanitizeCountry(data?.country);
+    if (tier === "IN") return "incl. GST";
+    if (tier === "GB" || tier === "EU") return "incl. VAT";
+    if (tier === "PPP") return "incl. tax";
+    if (["AU", "JP", "SG"].includes(country)) return "incl. tax";
+    if (["US", "CA"].includes(country)) return "excl. tax";
+    return PRICING_TABLES[tier]?.taxNote || "tax-excl. in US/CA · tax-incl. in AU/JP/SG";
+  }
+
   function applyPricingToDom(pricing, edgeBase) {
     if (!pricing || !pricing.offers) return;
 
-    for (const offerId of ["creator", "pro", "guided"]) {
+    for (const offerId of ["pro"]) {
       const offer = pricing.offers[offerId];
       if (!offer) continue;
       document.querySelectorAll(`[data-price-offer="${offerId}"]`).forEach((el) => {
@@ -292,10 +307,10 @@
       });
     }
 
-    const creatorDisplay = pricing.offers.creator?.display || "$4.99";
-    const proDisplay = pricing.offers.pro?.display || "$12.99";
+    const proDisplay = pricing.offers.pro?.display || "$6.99";
     const symbol = pricing.symbol || CURRENCY_SYMBOLS[pricing.currency] || "$";
     const freeDisplay = `${symbol}0`;
+    const taxNote = taxNoteForPricing(pricing);
 
     document.querySelectorAll("[data-free-price]").forEach((el) => {
       el.textContent = freeDisplay;
@@ -303,16 +318,20 @@
 
     document.querySelectorAll("[data-trial-step-copy]").forEach((el) => {
       el.textContent =
-        `When your 3 active hours are up, unlock unlimited Music & Screen Sync once with Creator Pass (${creatorDisplay}) or Pro Lifetime (${proDisplay}). Zero monthly fees.`;
+        `Keep 1-bulb Basic Music Sync free forever — or unlock AuraSynk Pro (${proDisplay} once, 3 household PCs).`;
     });
 
     document.querySelectorAll("[data-starting-price], [data-price-starting]").forEach((el) => {
-      el.textContent = creatorDisplay;
+      el.textContent = proDisplay;
+    });
+
+    document.querySelectorAll("[data-tax-note]").forEach((el) => {
+      el.textContent = taxNote;
     });
 
     document.querySelectorAll("[data-checkout-offer]").forEach((el) => {
       const offerId = el.getAttribute("data-checkout-offer");
-      if (!offerId) return;
+      if (!offerId || offerId !== "pro") return;
       const url = new URL(`${edgeBase}/api/checkout/session`);
       url.searchParams.set("offer", offerId);
       if (pricing.country) url.searchParams.set("country", pricing.country);
@@ -333,7 +352,7 @@
     if (noteEl) {
       const providerLabel = PROVIDER_LABELS[pricing.provider] || "Secure Checkout";
       const regionLabel = regionLabelForPricing(pricing);
-      noteEl.textContent = `Showing ${regionLabel} pricing (${pricing.currency}) · ${providerLabel}`;
+      noteEl.textContent = `Showing ${regionLabel} pricing (${pricing.currency}, ${taxNote}) · ${providerLabel}`;
     }
   }
 
@@ -437,9 +456,28 @@
     const initialCountry = sanitizeCountry(params.get("country"));
     const initialCurrency = sanitizeCurrency(params.get("currency"));
 
-    let userSelectedRegion = false;
+    let savedPref = null;
+    if (!initialCountry && !initialCurrency) {
+      try {
+        const raw = window.sessionStorage?.getItem(REGION_PREF_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const sc = sanitizeCountry(parsed?.country);
+          const scu = sanitizeCurrency(parsed?.currency);
+          if (sc || scu) savedPref = { country: sc, currency: scu };
+        }
+      } catch {
+        // Ignore storage errors in restricted environments.
+      }
+    }
+
+    let userSelectedRegion = Boolean(savedPref);
     let edgeMorProvider = "";
-    let activePricing = buildOfflinePricing(initialCountry, initialCurrency, edgeBase);
+    let activePricing = buildOfflinePricing(
+      initialCountry || savedPref?.country || "",
+      initialCurrency || savedPref?.currency || "",
+      edgeBase
+    );
     applyPricingToDom(activePricing, edgeBase);
 
     const shouldCallCheckout = !isLoopback || hasExplicitEdgeOverride;
@@ -452,6 +490,12 @@
         const selectedOption = selectEl.selectedOptions && selectEl.selectedOptions[0];
         const country = sanitizeCountry(selectEl.value) || "US";
         const currency = sanitizeCurrency(selectedOption?.dataset?.currency);
+
+        try {
+          window.sessionStorage?.setItem(REGION_PREF_KEY, JSON.stringify({ country, currency }));
+        } catch {
+          // Ignore storage errors in restricted environments.
+        }
 
         activePricing = buildOfflinePricing(country, currency, edgeBase);
         if (edgeMorProvider && activePricing.currency !== "INR") {
@@ -506,9 +550,12 @@
           return;
         }
         event.preventDefault();
+        if (el.getAttribute("aria-busy") === "true") {
+          return;
+        }
 
         const offerId = el.getAttribute("data-checkout-offer");
-        if (!offerId || !["creator", "pro", "guided"].includes(offerId)) return;
+        if (!offerId || offerId !== "pro") return;
 
         const offerInfo = activePricing.offers?.[offerId];
         const offerName = offerInfo?.name || offerId;
@@ -523,7 +570,7 @@
             title: `${offerName} checkout`,
             summary: `${offerName} — ${displayPrice} (${currency}) · ${PROVIDER_LABELS[provider] || provider}`,
             message:
-              "Live payment checkout links are configured on the production AuraSynk edge worker. If you already completed payment, open the License Claim Portal below using your Order ID or Transaction ID.",
+              "One-time household purchase (no monthly fees, 7-day technical refund guarantee). Live payment links are active on the published AuraSynk checkout service. If you already completed payment, open the License Claim Portal below with your Order ID or Transaction ID.",
             claimUrl: fallbackClaim,
           });
           return;
@@ -540,8 +587,8 @@
             body: JSON.stringify({ offer: offerId, country, currency, provider }),
           });
 
-          const payload = response.ok ? await response.json().catch(() => null) : null;
-          if (payload && payload.configured && isSafeNavigationUrl(payload.checkout_url, isLoopback)) {
+          const payload = await response.json().catch(() => null);
+          if (response.ok && payload && payload.configured && isSafeNavigationUrl(payload.checkout_url, isLoopback)) {
             window.location.assign(payload.checkout_url);
             return;
           }
@@ -552,7 +599,11 @@
           const resolvedClaim = payload?.claim_url || fallbackClaim;
           const serverMessage =
             payload?.message ||
-            "Checkout link for this region is not configured on this environment yet. If you already completed payment, claim your license key below.";
+            (payload?.error
+              ? `Checkout could not start (${payload.error}). Try again or claim an existing purchase below.`
+              : !response.ok
+                ? `Checkout service returned status ${response.status}. Try again in a moment or claim an existing purchase below.`
+                : "Checkout link for this region is not configured on this environment yet. If you already completed payment, claim your license key below.");
 
           showCheckoutDialog({
             title: `${offerName} checkout`,

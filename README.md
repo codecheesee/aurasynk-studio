@@ -41,7 +41,7 @@
     <td width="50%" valign="top">
       <img src="assets/studio-looks-preview.webp" alt="AuraSynk Studio v2.2.0-beta.2 desktop app UI showing Pick a Look and Starter Moments FREE" width="100%">
       <p><strong>AuraSynk Studio v2.2 App UI</strong><br>
-      Control your room from a clean Windows 11 console. Switch between tuned Looks, launch Starter Moments (including After Hours) for free, and pair local Tuya / Smart Life Wi-Fi bulbs without leaving your desk.</p>
+      Control your room from a clean Windows 11 console. Switch between tuned Looks, save and remix custom user-created Moments, and pair local Wi-Fi or Bluetooth lights without leaving your desk.</p>
     </td>
   </tr>
 </table>
@@ -53,7 +53,7 @@
 | Feature | AuraSynk Studio | Philips Hue Sync | SignalRGB Pro |
 |---|---|---|---|
 | **Hardware Needed** | Tuya, Smart Life, Wipro, or Halonix Wi-Fi bulbs already owned | Philips Hue bulbs + Hue Bridge + Play HDMI Sync Box | Supported RGB peripherals / smart lights |
-| **Price** | Free 3-hour trial; ₹299 / $4.99 one-time Creator Pass (no subscription) | ₹15,000+ / $200+ upfront hardware | $49.99/yr recurring subscription |
+| **Price** | 1-bulb Local Starter free forever + 3-hour Pro trial; ₹299 / $6.99 one-time AuraSynk Pro (no subscription) | ₹15,000+ / $200+ upfront hardware | $49.99/yr recurring subscription |
 | **Screen Sync** | Real-time edge & two-zone capture with HUD, subtitle & black-bar guards | HDMI / desktop app sync (Hue ecosystem only) | Screen ambience (Pro subscription) |
 | **Music Reactive** | Windows WASAPI loopback (<10 ms) with perceptual Oklab colorimetry | Requires Hue Bridge + Spotify/desktop sync | Audio visualizer (Pro subscription) |
 | **Setup Time** | 30-second Smart Life QR pairing over local LAN | Bridge wiring, account pairing, HDMI passthrough | Per-device layout & plugin setup |
@@ -69,23 +69,21 @@
 
 ---
 
-## Four Tuned Looks + Free Starter Moments
+## Four Tuned Looks + User-Created Moments
 
 - **Natural** — Warm, filmic color balance tuned for evening listening and cinema bias lighting.
 - **Concert** — High-contrast transient punches and stage sweeps locked to beat and bass energy.
 - **Chill** — Smooth perceptual Oklab transitions for ambient, lo-fi, and late-night sessions.
 - **Neon** — Vivid saturated primaries built for electronic music, racing, and arcade setups.
-- **Free Starter Moments** — Curated lighting recipes including **After Hours**, available right inside the Studio app at no extra cost.
+- **User-Created Moments** — Save and remix custom lighting recipes inside Studio anytime.
 
 ---
 
 ## Pricing & Trial
 
-Try every feature for **3 active hours free** (`₹0 / $0 / £0 / €0`) on your real bulbs with no sign-up. When you are ready for unlimited sync, unlock once via Razorpay (India) or Dodo Payments (Global) with 14-day rolling offline support and online seat release:
+Keep **1-bulb Basic Local Music Sync** (`Natural` & `Chill` Looks) and the on-screen preview free offline forever, plus test every feature for **3 active hours free** (`₹0 / $0 / £0 / €0`) on your real bulbs with no sign-up. When you are ready for unlimited bulbs, Video & Screen Sync, all 4 Looks, Cloud Choreography, and up to 3 household PCs, unlock **AuraSynk Pro** once via Razorpay (India) or Dodo Payments (Global) with 14-day rolling offline support, online seat release, and a 7-day technical refund guarantee across all 14 supported lighting ecosystems:
 
-- **Creator Pass** (2 household PCs): `₹299` INR &middot; `$4.99` USD &middot; `£3.99` GBP &middot; `€4.49` EUR &middot; `$2.99` PPP
-- **Pro Lifetime** (3 household PCs): `₹799` INR &middot; `$12.99` USD &middot; `£9.99` GBP &middot; `€11.99` EUR &middot; `$7.99` PPP
-- **Guided Setup** (3 household PCs + 1-on-1 setup): `₹999` INR &middot; `$19.00` USD &middot; `£14.99` GBP &middot; `€17.99` EUR &middot; `$11.99` PPP
+- **AuraSynk Pro** (3 household PCs): `₹299` INR (incl. GST) &middot; `$6.99` USD (excl. tax in US/CA; incl. tax in AU/JP/SG) &middot; `£5.49` GBP (incl. VAT) &middot; `€5.99` EUR (incl. VAT) &middot; `$3.49` PPP (incl. tax)
 
 ---
 

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151416">
   <meta name="color-scheme" content="dark">
-  <title>AuraSynk · Live Music &amp; Screen Sync for Tuya, Wipro &amp; Smart Life Bulbs</title>
-  <meta name="description" content="Sync the Tuya, Smart Life, Wipro, and Halonix Wi-Fi bulbs already in your room to Windows 11 music, movies, and games. Zero Hue Bridge, under-30s QR pairing, 3 active hours free with zero login, then ₹299 / $4.99 once.">
-  <meta name="keywords" content="Tuya smart bulb sync, Smart Life Windows 11, Wipro smart bulb music sync, Halonix RGB sync, screen sync Windows 11, Philips Hue Sync alternative, SignalRGB alternative, ambient room lighting">
+  <title>AuraSynk · Smart Room Lighting Sync for Tuya, Wipro &amp; Smart Life Bulbs</title>
+  <meta name="description" content="Sync 14 smart lighting ecosystems (Tuya, Smart Life, Wipro, Halonix, WiZ, WLED, LIFX, Hue, Govee, Tapo, Nanoleaf, Yeelight, Twinkly, Bluetooth) to Windows 11 music, games, and movies. Free 1-bulb Local Starter forever + 3 active hours of full Pro free, then AuraSynk Pro once (₹299 / $6.99).">
+  <meta name="keywords" content="Tuya smart bulb sync, Smart Life Windows 11, WiZ WLED LIFX Govee Nanoleaf Tapo sync, Wipro smart bulb music sync, Halonix RGB sync, smart room lighting Windows 11, Philips Hue Sync alternative, SignalRGB alternative">
   <link rel="canonical" href="https://aurasynk.pages.dev/">
   <meta name="google-site-verification" content="-IUbBbCpkJoBcH1vI2kXi5GUQdFEOnhGedI9COy32_Y">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
@@ -17,31 +17,186 @@
   <link rel="stylesheet" href="./styles.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AuraSynk">
-  <meta property="og:title" content="AuraSynk · You bring the lights. I handle the sync.">
-  <meta property="og:description" content="Works with affordable Tuya, Smart Life, Wipro, and Halonix Wi-Fi bulbs already in your room. Zero Hue Bridge, under-30s QR pairing, 3 active hours free, and ₹299 / $4.99 one-time household pass.">
+  <meta property="og:title" content="AuraSynk · Sync Your Wi-Fi Bulbs to Music, Games &amp; Film">
+  <meta property="og:description" content="Sync WiZ, WLED, LIFX, Hue, Govee, Tapo, Bluetooth, and Tuya/Smart Life bulbs to Windows 11 audio and display edges across 12 local protocols. Free 1-bulb Local Starter forever + 3 active hours of Pro free, then ₹299 / $6.99 once.">
   <meta property="og:url" content="https://aurasynk.pages.dev/">
   <meta property="og:image" content="https://aurasynk.pages.dev/assets/social-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AuraSynk live music and screen lighting sync on Windows 11.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AuraSynk · Live Music &amp; Screen Sync for Tuya, Wipro &amp; Smart Life Bulbs">
-  <meta name="twitter:description" content="Pair Smart Life, Wipro, or Halonix bulbs in under 30s and sync your room to Windows 11 audio and video. 3 active hours free, zero login.">
+  <meta name="twitter:title" content="AuraSynk · Smart Room Lighting Sync for Tuya, Wipro &amp; Smart Life Bulbs">
+  <meta name="twitter:description" content="Auto Scan WiZ, WLED, Hue, Govee, LIFX, Tapo &amp; Bluetooth lights with no QR code needed, or pair Smart Life once locally. 3 active hours free, no login.">
   <meta name="twitter:image" content="https://aurasynk.pages.dev/assets/social-card.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "AuraSynk",
+    "alternateName": "AuraSynk Studio",
     "url": "https://aurasynk.pages.dev/",
     "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Smart Room Lighting Controller",
     "operatingSystem": "Windows 11 x64",
+    "softwareRequirements": "Windows 11 x64 and local WiZ, WLED, LIFX, Philips Hue, Govee, Yeelight, Nanoleaf, Twinkly, Tapo/Kasa, Bluetooth, or 2.4 GHz Tuya v3.3-v3.5 / Smart Life / Wipro / Halonix RGB lights",
     "softwareVersion": "2.2.0-beta.2",
     "downloadUrl": "https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.2/AuraSynk-2.2.0-beta-Setup.exe",
-    "description": "Windows 11 music and screen color sync app for Tuya, Smart Life, Wipro, and Halonix Wi-Fi RGB bulbs with under-30s QR pairing, Video Vibes, music Looks, and a 3-hour active trial.",
-    "featureList": ["3 hours of active bulb sync per Windows PC and bulb setup (no login required)", "Under-30-second Smart Life / Tuya Smart QR pairing built right into AuraSynk", "Direct Windows audio sync for music apps, browsers, games, and local files", "Real-time Video & Screen Sync (Auto-PiP YouTube follow, vertical 9:16 mode, black-bar crop, subtitle & HUD masks, flashbang guard, DRM audio fallback)", "Built-in 44-second Demo Track to test your bulbs right away"],
+    "description": "Windows 11 smart room lighting software that syncs WiZ, WLED, LIFX, Philips Hue, Govee, Yeelight, Nanoleaf, Twinkly, Tapo/Kasa, Bluetooth, and Tuya/Smart Life/Wipro/Halonix bulbs to music, games, and movies over local LAN with Auto Scan or once-local Smart Life QR pairing and a 3-hour free active trial.",
+    "author": {
+      "@type": "Organization",
+      "name": "AuraSynk",
+      "url": "https://aurasynk.pages.dev/",
+      "sameAs": ["https://github.com/codecheesee/aurasynk-studio"]
+    },
+    "featureList": [
+      "Free Forever Local Starter (1 PC, 1 bulb, Basic Music Sync & On-Screen Visualizer, offline-ready) plus 3 active hours free of full AuraSynk Pro",
+      "Local Auto Scan (no QR needed) across 12 protocols and 14 lighting ecosystems including WiZ, WLED, LIFX, Philips Hue, Govee, Yeelight, Nanoleaf, Twinkly, Tapo/Kasa, sACN, and Bluetooth lights",
+      "Optional 30-second once-local Smart Life QR or completely offline Manual setup (Device ID + Local Key + IP) for Tuya v3.3-v3.5, Wipro, and Halonix bulbs",
+      "Local Windows WASAPI loopback audio sync (<10 ms capture) that works even with headphones on",
+      "Real-time Video & Screen Sync (Auto-PiP YouTube follow, vertical 9:16 mode, black-bar crop, subtitle and HUD masks, flashbang guard, DRM audio fallback)",
+      "Perceptual color tuning that keeps saturated hues rich without washing out to white",
+      "Built-in 44-second Demo Track, four downloadable Music Looks (Concert, Chill, Neon, Natural), and unlimited user-created Moments/recipes"
+    ],
     "image": "https://aurasynk.pages.dev/assets/social-card.jpg",
-    "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"}
+    "offers": {
+      "@type": "Offer",
+      "name": "Free Local Starter + 3-Hour Pro Trial",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "1-bulb Basic Music Sync free forever offline, plus 3 active hours of full AuraSynk Pro per Windows PC with no account required"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "AuraSynk Studio",
+        "description": "One-time household license for Windows 11 smart room lighting sync on Wi-Fi and Bluetooth bulbs, with no Hue Bridge or monthly subscription.",
+        "brand": { "@type": "Brand", "name": "AuraSynk" },
+        "image": "https://aurasynk.pages.dev/assets/social-card.jpg",
+        "url": "https://aurasynk.pages.dev/#pricing",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Local Starter + 3-Hour Pro Trial",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.2/AuraSynk-2.2.0-beta-Setup.exe",
+            "description": "Free forever 1-bulb Basic Local Music Sync (offline-ready) plus 3 active hours of full AuraSynk Pro (unlimited bulbs, Video & Screen Sync, all 4 Looks) per Windows PC with no account required."
+          },
+          {
+            "@type": "Offer",
+            "name": "AuraSynk Pro (India, incl. GST)",
+            "price": "299",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://aurasynk.pages.dev/#pricing",
+            "description": "One-time lifetime payment for up to 3 household Windows PCs: unlimited bulbs, same-home 3-PC bulb handoff, all 4 Audio Looks, Video & Screen Sync with cinema/gaming guards and Pro Video Tuning, Cloud Choreography, user-created Moments/recipes, and ongoing updates."
+          },
+          {
+            "@type": "Offer",
+            "name": "AuraSynk Pro (United Kingdom, incl. VAT)",
+            "price": "5.49",
+            "priceCurrency": "GBP",
+            "availability": "https://schema.org/InStock",
+            "url": "https://aurasynk.pages.dev/#pricing",
+            "description": "One-time lifetime payment for up to 3 household Windows PCs with unlimited bulbs, Video & Screen Sync, Cloud Choreography, and ongoing updates."
+          },
+          {
+            "@type": "Offer",
+            "name": "AuraSynk Pro (Europe / Eurozone, incl. VAT)",
+            "price": "5.99",
+            "priceCurrency": "EUR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://aurasynk.pages.dev/#pricing",
+            "description": "One-time lifetime payment for up to 3 household Windows PCs with unlimited bulbs, Video & Screen Sync, Cloud Choreography, and ongoing updates."
+          },
+          {
+            "@type": "Offer",
+            "name": "AuraSynk Pro (PPP Markets, incl. tax)",
+            "price": "3.49",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://aurasynk.pages.dev/#pricing",
+            "description": "One-time lifetime payment for up to 3 household Windows PCs in emerging/PPP markets with unlimited bulbs, Video & Screen Sync, Cloud Choreography, and ongoing updates."
+          },
+          {
+            "@type": "Offer",
+            "name": "AuraSynk Pro (US / Global)",
+            "price": "6.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://aurasynk.pages.dev/#pricing",
+            "description": "One-time lifetime payment for up to 3 household Windows PCs (tax-exclusive in US/CA, tax-inclusive in AU/JP/SG): unlimited bulbs, same-home 3-PC bulb handoff, all 4 Audio Looks, Video & Screen Sync, Cloud Choreography, and ongoing updates."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which smart bulbs work with AuraSynk for room lighting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AuraSynk supports WiZ, WLED, LIFX, Philips Hue, Govee, Yeelight, Nanoleaf, Twinkly, Tapo/Kasa, and Bluetooth lights via local Auto Scan with no QR scan needed. It also supports Tuya (v3.3 to v3.5), Smart Life, Wipro, and Halonix Wi-Fi RGB and RGBCW bulbs via an optional once-local Smart Life QR step or offline Manual setup over your 2.4 GHz Wi-Fi network, with no Philips Hue Bridge or HDMI sync box required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Free Local Starter and the 3-hour Pro trial work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free Local Starter lets you run 1 bulb in Basic Local Music Sync (Natural and Chill Looks) plus the On-Screen Visualizer offline forever with zero account required. Every Windows PC also includes 3 active hours of full AuraSynk Pro (unlimited bulbs, Video & Screen Sync, all 4 Looks, user-created Moments/recipes, and Cloud Choreography). Keeping AuraSynk open while paused, pairing bulbs, or running flash tests never uses your trial time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Video & Screen Sync work with YouTube, Netflix, Shorts, or PC games?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PC games, movies, YouTube (with Auto-PiP window follow), and vertical 9:16 Shorts or Reels mirror live colors to your bulbs with black-bar cropping, subtitle and static HUD masks, flashbang protection, and automatic audio lighting fallback on DRM-protected streams."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast is it to connect Smart Life, Tuya, or Auto Scan bulbs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WiZ, WLED, LIFX, Philips Hue, Govee, Yeelight, Nanoleaf, Twinkly, Tapo/Kasa, and Bluetooth lights connect through local Auto Scan with no QR code needed. For Tuya, Smart Life, Wipro, and Halonix bulbs, Smart Life QR is optional: run it once locally (30 seconds) or pair completely offline via Manual setup (Device ID + Local Key + IP). Audio, screen frames, and bulb commands never leave your PC."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to create an account? What leaves my PC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No sign-up is required. Windows audio, screen pixels, and Tuya bulb keys stay on your PC; only one-way hardware hashes leave to meter the 3-hour trial and validate paid license keys."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in AuraSynk Pro, and how does regional pricing work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AuraSynk Pro is a single one-time lifetime license for up to 3 household Windows PCs (with same-home 3-PC bulb handoff). It unlocks unlimited bulbs, all 4 Music Looks, Video & Screen Sync (black-bar crop, subtitle and static HUD masks, flashbang guard, DRM audio fallback, and Pro Video Tuning), Cloud Choreography, unlimited user-created Moments/recipes, and ongoing updates. Regional pricing is ₹299 (India, incl. GST), £5.49 (UK, incl. VAT), €5.99 (EU, incl. VAT), $3.49 (PPP markets, incl. tax), and $6.99 USD (US/Canada excl. tax; Australia/Japan/Singapore incl. tax), backed by a 7-day technical refund guarantee across all 14 supported lighting ecosystems."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does AuraSynk compare to Philips Hue Sync or SignalRGB Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Philips Hue Sync requires expensive Hue Bridge and Play HDMI Sync Box hardware, and SignalRGB Pro costs $49.99 per year. AuraSynk runs directly over Wi-Fi on smart bulbs you already own—free forever for 1-bulb Basic Music Sync, or a one-time AuraSynk Pro payment of ₹299 / $6.99 for 3 household PCs."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -52,17 +207,33 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></symbol>
     <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 4.7 10.2 3.5v8H2zm9.7-1.4L22 1.8v9.7H11.7zM2 13h8.2v8L2 19.8zm9.7 0H22v9.5L11.7 21z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4.75 19 12 6.5 19.25Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13"/></symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m21 9-6 6M15 9l6 6"/></symbol>
+    <symbol id="i-volume-on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M18.36 5.64a9 9 0 0 1 0 12.73"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-fullscreen-exit" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></symbol>
   </svg>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-nav hero-nav">
+  <header class="site-nav hero-nav" id="siteHeader">
     <div class="wrap nav-inner">
       <a class="brand" href="./" aria-label="AuraSynk home"><img src="./assets/mark.svg" alt="" width="27" height="27">AuraSynk</a>
-      <nav aria-label="Main navigation">
-        <a class="wide-nav" href="#trial-steps">3-Hour Trial</a>
-        <a href="#pricing">Pricing</a>
-        <a class="wide-nav" href="#looks">Looks</a>
-        <a href="#faq">FAQ</a>
-        <a class="nav-action" href="./guide.html"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>Setup Guide</a>
+      <nav class="nav-bar" aria-label="Main navigation">
+        <div id="primaryNav" class="primary-nav">
+          <a href="#trial-steps">3-Hour Trial</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#looks">Looks</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="nav-end-actions">
+          <a class="nav-action" href="./guide.html"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>Setup Guide</a>
+          <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+            <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+            <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -73,25 +244,26 @@
       </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <h1 id="hero-title">You bring the lights.<br><em>I handle the sync.</em></h1>
-          <p>Play music, launch a game, or put on a movie on Windows 11. AuraSynk reads your sound and screen locally and drives the affordable Tuya, Smart Life, Wipro, or Halonix Wi-Fi bulbs already in your room. Zero Hue Bridge hardware, under-30s QR pairing, and <strong>3 active hours free</strong> with zero login.</p>
+          <h1 id="hero-title">Sync your Wi-Fi bulbs<br><em>to music, games &amp; film.</em></h1>
+          <p>Auto Scan discovers WiZ, Hue, Govee, LIFX, and WLED lights across 12 protocols and 14 lighting ecosystems on your local Wi-Fi, or pair Tuya, Smart Life, Wipro, and Halonix bulbs once in 30&nbsp;seconds. Run <strong>1&nbsp;bulb free forever</strong> with Basic Music Sync plus <strong>3&nbsp;active hours of full Pro free</strong> per Windows&nbsp;PC, then unlock AuraSynk Pro once for <span data-starting-price>₹299&nbsp;/&nbsp;$6.99</span>.</p>
           <div class="hero-actions">
-            <a class="primary" id="download-trial" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.2/AuraSynk-2.2.0-beta-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download for Windows 11 (.exe)</span></a>
+            <a class="primary" id="download-trial" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.2/AuraSynk-2.2.0-beta-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Start 3-Hour Free Trial (.exe)</span></a>
             <a class="text-link hero-link" id="hero-guide-link" href="./guide.html">30-Second Setup Guide <svg class="icon" aria-hidden="true"><use href="#i-down-right"/></svg></a>
           </div>
+          <p class="hero-micro">Windows 11 (64-bit) · No account or card required · Local network only</p>
         </div>
-        <div class="trial-strip" id="trial-steps" aria-label="Three steps to start syncing">
+        <div class="trial-strip" id="trial-steps" role="region" tabindex="0" aria-label="Three steps to start syncing">
           <div class="trial-step">
             <span class="step-num">01</span>
-            <div><strong>Scan Smart Life once</strong><p>Paste your Smart Life User Code under Lights → Add light and scan the QR code. AuraSynk pulls your bulb keys and finds them on Wi-Fi automatically.</p></div>
+            <div><strong>Instant Auto Scan or 30s local pairing</strong><p>Auto Scan finds Wi-Fi and Bluetooth lights directly on your network. Tuya, Smart Life, Wipro, and Halonix bulbs pair with a quick local QR scan or offline <strong>Manual setup</strong>.</p></div>
           </div>
           <div class="trial-step">
             <span class="step-num">02</span>
-            <div><strong>3 hours of live sync, free</strong><p>Switch freely between Music Sync, Video &amp; Screen Sync, or the built-in 44s Demo Track. Paused time never touches your 3 hours.</p></div>
+            <div><strong>1 bulb free forever + 3h Pro trial</strong><p>Keep 1-bulb Basic Music Sync offline forever, plus 3&nbsp;active hours of full Pro (multi-bulb, Video &amp; Screen Sync, all 4 Looks). Paused time never counts.</p></div>
           </div>
           <div class="trial-step">
             <span class="step-num">03</span>
-            <div><strong>Pay once if you keep it</strong><p data-trial-step-copy>When your 3 active hours are up, unlock unlimited Music &amp; Screen Sync once with Creator Pass (₹299 / $4.99) or Pro Lifetime (₹799 / $12.99). Zero monthly fees.</p></div>
+            <div><strong>Unlock AuraSynk Pro once</strong><p data-trial-step-copy>Keep 1-bulb Basic Music Sync free forever — or unlock AuraSynk Pro (₹299&nbsp;/&nbsp;$6.99 once, 3 household PCs).</p></div>
           </div>
         </div>
       </div>
@@ -99,38 +271,58 @@
 
     <section class="showcase-section wrap" id="showcase" aria-labelledby="showcase-title">
       <div class="section-head">
-        <h2 id="showcase-title">Your room, two ways to react<span aria-hidden="true">.</span></h2>
-        <p>Sample separate screen zones onto back-wall and under-desk bulbs, or switch to live audio mode when records and playlists take over.</p>
+        <h2 id="showcase-title">See your room come <em>alive</em></h2>
+        <p>Scroll down to watch it react in real time, or unmute to hear it with audio. Works with the smart bulbs, light bars, and strips already in your room.</p>
       </div>
-      <div class="showcase-grid">
-        <article class="showcase-card">
-          <img class="showcase-media" src="./assets/room-screen-sync.webp" width="1344" height="756" loading="lazy" alt="Minimalist dark desk setup with an ocean sunset display, synchronized warm upper back-wall wash, and coral under-desk glow.">
-          <div class="showcase-caption">
-            <span class="showcase-kicker">Two-Zone Screen Sync</span>
-            <h3>Upper wall wash &amp; under-desk glow</h3>
-            <p>Assign distinct display edges to each Wi-Fi bulb so sky tones wash the wall above your monitor while ground colors warm the desk below—with zero Hue Bridge or HDMI box.</p>
+      <div class="promo-theater" id="promoTheater" data-playing="false" data-muted="true" data-fullscreen="false">
+        <div class="promo-frame">
+          <video id="promoVideo" class="promo-video" src="./assets/aurasynk-promo.mp4" poster="./assets/promo-poster.webp" width="1920" height="1080" muted playsinline loop preload="metadata" aria-label="AuraSynk 32-second product film"></video>
+          <button type="button" class="promo-center-play" id="promoCenterPlay" aria-label="Play product film">
+            <svg class="icon promo-icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+          <button type="button" class="promo-sound-pill" id="promoSoundBtn" aria-pressed="false" aria-label="Turn sound on">
+            <svg class="icon promo-sound-icon-off" aria-hidden="true"><use href="#i-volume-off"/></svg>
+            <svg class="icon promo-sound-icon-on" aria-hidden="true"><use href="#i-volume-on"/></svg>
+            <span id="promoSoundLabel">Sound off · Tap for audio</span>
+          </button>
+        </div>
+        <div class="promo-bar">
+          <div class="promo-progress" id="promoProgress" role="slider" tabindex="0" aria-label="Seek video timeline" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" aria-valuetext="0:00 of 0:32">
+            <div class="promo-progress-track">
+              <div class="promo-progress-fill" id="promoProgressFill"></div>
+            </div>
           </div>
-        </article>
-        <article class="showcase-card">
-          <img class="showcase-media" src="./assets/dual-mode-studio.webp" width="1344" height="756" loading="lazy" alt="Dual-mode studio showing a turntable and warm floor lamp bulb on the left alongside an ultrawide racing monitor and wall spotlight on the right.">
-          <div class="showcase-caption">
-            <span class="showcase-kicker">Music &amp; Video Modes</span>
-            <h3>Vinyl warmth or ultrawide edge tracking</h3>
-            <p>Track beats and vocals across floor lamps during listening sessions, then flip to Video &amp; Screen Sync for ultrawide games, movies, and YouTube in one click.</p>
+          <div class="promo-bar-row">
+            <div class="promo-controls-left">
+              <button type="button" class="promo-bar-btn" id="promoPlayBtn" aria-label="Play">
+                <svg class="icon promo-icon-play promo-state-play" aria-hidden="true"><use href="#i-play"/></svg>
+                <svg class="icon promo-state-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+              </button>
+              <span class="promo-time" id="promoTime">0:00 / 0:32</span>
+              <button type="button" class="promo-bar-btn" id="promoMuteBarBtn" aria-pressed="false" aria-label="Unmute audio">
+                <svg class="icon promo-sound-icon-off" aria-hidden="true"><use href="#i-volume-off"/></svg>
+                <svg class="icon promo-sound-icon-on" aria-hidden="true"><use href="#i-volume-on"/></svg>
+              </button>
+              <button type="button" class="promo-bar-btn" id="promoFsBtn" aria-pressed="false" aria-label="Enter fullscreen">
+                <svg class="icon promo-fs-enter" aria-hidden="true"><use href="#i-fullscreen"/></svg>
+                <svg class="icon promo-fs-exit" aria-hidden="true"><use href="#i-fullscreen-exit"/></svg>
+              </button>
+            </div>
+            <span class="promo-meta">32s Product Film · Live in-app UI · Tuya, WiZ, Hue, Govee &amp; Nanoleaf</span>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
     <section class="pricing-section wrap" id="pricing" aria-labelledby="pricing-title">
       <div class="section-head">
-        <h2 id="pricing-title">3 active hours free. Pay once after<span aria-hidden="true">.</span></h2>
-        <p>Run AuraSynk on your actual bulbs for 3 active hours with zero login first. Keep it for ₹299 / $4.99 once per household instead of paying $49.99/yr for SignalRGB Pro.</p>
+        <h2 id="pricing-title">1&nbsp;bulb free forever. 3&nbsp;hours of Pro free. Pay once to keep everything</h2>
+        <p>Start offline with 1-bulb Basic Music Sync at zero cost, test unlimited bulbs and Video &amp; Screen Sync for 3&nbsp;active hours with no card, or unlock <strong>AuraSynk Pro</strong> once for <span data-starting-price>₹299&nbsp;/&nbsp;$6.99</span> (3&nbsp;household PCs) instead of $49.99/yr.</p>
       </div>
       <div class="pricing-toolbar">
         <div class="pricing-region-control">
           <label for="countryCurrencySelect">Region &amp; currency</label>
-          <select id="countryCurrencySelect" name="region" autocomplete="off" aria-label="Select region and currency">
+          <select id="countryCurrencySelect" name="region" autocomplete="off">
             <option value="IN" data-currency="INR">India (INR ₹)</option>
             <option value="US" data-currency="USD">United States / Global (USD $)</option>
             <option value="GB" data-currency="GBP">United Kingdom (GBP £)</option>
@@ -138,62 +330,39 @@
             <option value="BR" data-currency="USD">Emerging / PPP Markets (USD $)</option>
           </select>
         </div>
-        <span class="pricing-geo-note" id="pricingGeoNote" aria-live="polite">Regional pricing · Pay once, zero subscription</span>
+        <span class="pricing-geo-note" id="pricingGeoNote" aria-live="polite">Regional pricing · Pay once, no subscription</span>
       </div>
-      <div class="price-grid">
+      <div class="price-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); max-width: 860px; margin-inline: auto;">
         <article class="price-card">
-          <span class="price-tier">Free 3-Hour Trial</span>
-          <strong class="price-amt" data-free-price>₹0 / $0</strong>
-          <p class="price-sub">3 active hours on this PC &amp; bulbs · No account needed</p>
+          <div class="price-head"><span class="price-tier">Free Local Starter + 3h Trial</span></div>
+          <strong class="price-amt" data-free-price>₹0&nbsp;/&nbsp;$0</strong>
+          <p class="price-for">1&nbsp;bulb free offline forever + 3&nbsp;active hours of full Pro</p>
+          <p class="price-sub">1&nbsp;PC · Offline-ready · No account or card</p>
           <ul>
-            <li>Full Studio installer + 30s Smart Life QR pairing</li>
-            <li>3 active hours of Music Sync and Video &amp; Screen Sync</li>
-            <li>Built-in 44s Demo Track to check response right away</li>
-            <li>On-screen preview, 4 Looks &amp; Saved Moments stay free</li>
+            <li>1-bulb Basic Local Music Sync (Natural &amp; Chill) + On-Screen Visualizer free forever</li>
+            <li>Built-in 3&nbsp;active hours of full Pro (unlimited bulbs, Video &amp; Screen Sync, all 4 Looks)</li>
+            <li>Auto Scan across 12&nbsp;protocols / 14&nbsp;ecosystems or 30s local Smart Life QR (paused time never counts)</li>
           </ul>
-          <a class="price-btn" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.2/AuraSynk-2.2.0-beta-Setup.exe">Download Installer (.exe)</a>
+          <a class="price-btn" href="https://github.com/codecheesee/aurasynk-studio/releases/download/v2.2.0-beta.2/AuraSynk-2.2.0-beta-Setup.exe">Download Free Starter (.exe)</a>
         </article>
         <article class="price-card featured">
-          <span class="price-tier">Creator Pass</span>
-          <strong class="price-amt" data-price-offer="creator">₹299 / $4.99</strong>
-          <p class="price-sub">One-time · Up to 2 household Windows PCs</p>
+          <div class="price-head"><span class="price-tier">AuraSynk Pro</span><span class="price-badge">One-Time · 3 PCs</span></div>
+          <strong class="price-amt" data-price-offer="pro">₹299&nbsp;/&nbsp;$6.99</strong>
+          <p class="price-for">Unlimited bulbs, Video &amp; Screen Sync &amp; 3&nbsp;household PCs</p>
+          <p class="price-sub">One-time lifetime payment · <span data-tax-note>incl. GST in IN · tax-excl. in US/CA · tax-incl. in UK/EU/AU/JP/SG/PPP</span></p>
           <ul>
-            <li>Unlimited Music Sync and Video &amp; Screen Sync across paired bulbs</li>
-            <li>All 4 Music Looks &amp; 4 Video Vibes (Auto-PiP, 9:16 vertical, subtitle &amp; HUD masks, flashbang guard)</li>
-            <li>Use your own music apps, movies, games, and local audio files</li>
-            <li>Saved Moments library + included <em>After Hours</em> bonus starter cues</li>
+            <li>Unlimited bulbs, up to 3&nbsp;household Windows&nbsp;PCs &amp; same-home bulb handoff</li>
+            <li>Video &amp; Screen Sync (black-bar crop, subtitle &amp; HUD masks, flashbang guard, DRM fallback) + Pro Video Tuning</li>
+            <li>All 4&nbsp;Audio Looks, unlimited user-created Moments/recipes, Cloud Choreography &amp; 14-day offline grace</li>
           </ul>
-          <a class="price-btn primary" data-checkout-offer="creator" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/api/checkout/session?offer=creator&amp;redirect=1">Get Creator Pass</a>
-        </article>
-        <article class="price-card">
-          <span class="price-tier">Pro Lifetime</span>
-          <strong class="price-amt" data-price-offer="pro">₹799 / $12.99</strong>
-          <p class="price-sub">One-time · Up to 3 household Windows PCs</p>
-          <ul>
-            <li>Everything in Creator Pass across up to 3 household Windows PCs</li>
-            <li>Same-home bulb handoff, 14-day rolling offline pass &amp; online seat release</li>
-            <li>Priority DSP &amp; video color tuning updates as Studio evolves</li>
-            <li>Included <em>After Hours</em> bonus starter cues + full Moments library</li>
-          </ul>
-          <a class="price-btn" data-checkout-offer="pro" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/api/checkout/session?offer=pro&amp;redirect=1">Get Pro Lifetime</a>
-        </article>
-        <article class="price-card">
-          <span class="price-tier">Guided Setup</span>
-          <strong class="price-amt" data-price-offer="guided">₹999 / $19.00</strong>
-          <p class="price-sub">One-time · Up to 3 household Windows PCs + 1-on-1 setup</p>
-          <ul>
-            <li>Everything in Pro Lifetime across up to 3 household Windows PCs</li>
-            <li>Live 1-on-1 onboarding &amp; Smart Life QR pairing session</li>
-            <li>2.4 GHz Wi-Fi &amp; LAN bulb discovery troubleshooting</li>
-            <li>Room bulb mapping &amp; Video screen-zone calibration</li>
-          </ul>
-          <a class="price-btn" data-checkout-offer="guided" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/api/checkout/session?offer=guided&amp;redirect=1">Get Guided Setup</a>
+          <a class="price-btn primary" data-checkout-offer="pro" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/api/checkout/session?offer=pro&amp;redirect=1">Get AuraSynk Pro</a>
         </article>
       </div>
+      <p class="pricing-guarantee"><strong>7-Day Technical Refund Guarantee:</strong> AuraSynk Pro is a one-time household purchase backed by our <a href="./terms.html#refunds">7-day technical refund guarantee</a> across all 14 supported lighting ecosystems if verified incompatibility prevents pairing or syncing after troubleshooting. Tax display: <strong>India (₹299)</strong> incl. GST, <strong>UK (£5.49)</strong> &amp; <strong>EU (€5.99)</strong> incl. VAT, <strong>PPP ($3.49)</strong> &amp; <strong>AU/JP/SG ($6.99)</strong> incl. tax, and <strong>US/CA ($6.99)</strong> excl. local sales tax/HST. Direct beta installers are SHA-256 verified and pre-cleared with Microsoft Security Intelligence while the Microsoft Store MSIX listing completes. Already paid or moving PCs? <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Retrieve your key or release a seat</a>.</p>
     </section>
 
     <section class="looks-section wrap" id="looks" aria-labelledby="looks-title">
-      <div class="section-head"><h2 id="looks-title">Pick how your room reacts<span aria-hidden="true">.</span></h2><p>In Music mode, swap between four tuned Looks whenever a track changes mood, or download any starter recipe below to tweak and share.</p></div>
+      <div class="section-head"><h2 id="looks-title">Pick how your room reacts</h2><p>In Music mode, swap between four tuned Looks whenever a track changes mood, or download any starter recipe below to tweak and share. Studio also lets you save and remix unlimited user-created Moments and custom lighting recipes.</p></div>
       <div class="look-list">
         <article class="look">
           <div class="look-print concert"></div>
@@ -219,35 +388,117 @@
     </section>
 
     <section class="studio wrap" id="studio" aria-labelledby="studio-title">
-      <img src="./assets/studio-looks-preview.webp" width="1024" height="795" loading="lazy" alt="AuraSynk Studio v2.2.0-beta.2 on Windows 11 showing Pick a Look and Starter Moments FREE.">
+      <img src="./assets/studio-looks-preview.webp" width="1024" height="795" loading="eager" alt="AuraSynk Studio v2.2.0-beta.2 on Windows 11 showing Pick a Look and Starter Moments FREE.">
       <div class="studio-copy">
-        <h2 id="studio-title">Sound and screen sync, straight off your PC<span aria-hidden="true">.</span></h2>
+        <h2 id="studio-title">Sound and screen sync, straight off your PC</h2>
         <p><strong>AuraSynk Studio</strong> taps directly into Windows audio output and your live display. Music tracks your beats and vocals, while Video &amp; Screen mode mirrors your monitor edges to each bulb in your room.</p>
         <ol class="studio-steps">
           <li><div><h3>Works with headphones on</h3><p>Audio comes straight from Windows before it ever leaves your speakers or headset, so room noise and mic chatter never mess up your lights.</p></div></li>
-          <li><div><h3>Match your monitor in Video mode</h3><p>Follows YouTube Auto-PiP and vertical 9:16 Shorts/Reels, crops black movie bars, masks bottom subtitles and static game HUDs, tames white flashbangs, and falls back to cinema audio on protected streams.</p></div></li>
-          <li><div><h3>Zero Hue Bridge hardware</h3><p>Talks directly over local Wi-Fi to affordable Tuya, Smart Life, Wipro, and Halonix RGB bulbs (v3.3 to v3.5) already in your room with deep saturated colors.</p></div></li>
+          <li><div><h3>Match your monitor in Video mode</h3><p>Follows YouTube Auto-PiP and 9:16 Shorts, crops black bars, masks HUDs and subtitles, guards flashbangs, and falls back to audio on DRM streams.</p></div></li>
+          <li><div><h3>No bridge required &amp; local-only privacy</h3><p>Local Auto Scan pairs compatible Wi-Fi and Bluetooth lights with no QR code needed. For Tuya, Smart Life, Wipro, and Halonix bulbs (v3.3 to v3.5), Smart Life QR is optional — pair once locally or completely offline via <strong>Manual setup</strong> (Device ID + Local Key + IP). Audio, screen frames, and bulb commands never leave your PC.</p></div></li>
         </ol>
-        <div class="studio-links"><a class="text-link" href="./guide.html">Read the 30-second setup guide <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="subtle-link" href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.2">Studio release notes (v2.2.0-beta.2)</a><a class="subtle-link" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Already paid? Claim your key</a></div>
+        <div class="studio-links"><a class="text-link" href="./guide.html">Read the 30-second Setup Guide <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="subtle-link" href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.2">Studio release notes (v2.2.0-beta.2)</a><a class="subtle-link" href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">Already paid? Claim your key</a></div>
+      </div>
+    </section>
+
+    <section class="compare-section wrap" id="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">How AuraSynk compares for smart room lighting</h2>
+        <p>Runs on Windows 11 over your home Wi-Fi with the smart lights you already own. No bridge hardware, yearly fee, or phone mic compromises.</p>
+      </div>
+      <p class="compare-scroll-hint" aria-hidden="true">Swipe to compare →</p>
+      <div class="compare-shell">
+      <div class="compare-wrap" role="region" tabindex="0" aria-label="Feature comparison table">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col" class="col-aura">AuraSynk Studio</th>
+              <th scope="col">Philips Hue Sync</th>
+              <th scope="col">SignalRGB Pro</th>
+              <th scope="col">Free Phone-Mic &amp; DIY Scripts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Compatible Bulbs &amp; Hardware</th>
+              <td class="col-aura">Local Auto Scan (no QR needed) for major Wi-Fi &amp; Bluetooth brands + optional once-local QR or offline Manual setup for Tuya (v3.3 to v3.5), Smart Life, Wipro &amp; Halonix</td>
+              <td>Philips Hue bulbs plus Hue Bridge and Play HDMI Sync Box</td>
+              <td>Supported PC RGB peripherals and selected smart lights</td>
+              <td>Single-brand app mic mode or manual Python scripts requiring raw Tuya keys</td>
+            </tr>
+            <tr>
+              <th scope="row">Price &amp; Billing</th>
+              <td class="col-aura">1-bulb Local Starter free forever + 3&nbsp;active Pro hours free; <span data-price-offer="pro">₹299&nbsp;/&nbsp;$6.99</span> one-time AuraSynk Pro (3&nbsp;household PCs)</td>
+              <td>Proprietary Hue hardware and sync box purchase</td>
+              <td>$49.99/yr recurring subscription for Pro screen and audio sync</td>
+              <td>Free upfront, paid in hours of script maintenance and audio drift</td>
+            </tr>
+            <tr>
+              <th scope="row">Music Sync Source</th>
+              <td class="col-aura">Local Windows WASAPI loopback (&lt;10&nbsp;ms capture), works with headphones on</td>
+              <td>Desktop app or Spotify sync via Hue Bridge</td>
+              <td>Audio visualizer (Pro tier)</td>
+              <td>Phone mic picks up room chatter and stops working when you put headphones on</td>
+            </tr>
+            <tr>
+              <th scope="row">Color Quality &amp; Screen Guards</th>
+              <td class="col-aura">Rich, true-to-music color without washed-out whites, plus screen edge capture, Auto-PiP, 9:16 vertical, black-bar crop, subtitle &amp; HUD masks, flashbang guard, and DRM audio fallback</td>
+              <td>HDMI or Hue desktop sync within Hue ecosystem</td>
+              <td>Screen ambience (Pro tier)</td>
+              <td>Washed-out linear RGB fades; no screen edge capture or subtitle, HUD, and flashbang guards</td>
+            </tr>
+            <tr>
+              <th scope="row">Pairing &amp; Privacy</th>
+              <td class="col-aura">Auto Scan (no QR), optional once-local 30s Smart Life QR, or offline Manual setup; audio, screen frames, and bulb commands never leave your PC</td>
+              <td>Bridge wiring and cloud account linking</td>
+              <td>Account-linked desktop client</td>
+              <td>Cloud app mic permissions or manual developer API setup</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+      <div class="compare-diy" aria-labelledby="compare-diy-title">
+        <div class="compare-diy-head">
+          <h3 id="compare-diy-title">Why AuraSynk vs. free phone-mic mode or DIY scripts</h3>
+          <p>Three things free phone apps and weekend scripts skip:</p>
+        </div>
+        <div class="compare-diy-grid">
+          <div class="compare-diy-item">
+            <strong>&lt;10&nbsp;ms headphone-compatible WASAPI audio</strong>
+            <p>Reads audio directly inside Windows before it reaches speakers or headphones, so room noise, keyboard clicks, and mic chatter never flicker your lights.</p>
+          </div>
+          <div class="compare-diy-item">
+            <strong>True-to-music color without washed-out whites</strong>
+            <p>Perceptual color tuning keeps deep reds, blues, and purples vibrant instead of fading to muddy gray or pastel white during fast drops.</p>
+          </div>
+          <div class="compare-diy-item">
+            <strong>Automatic screen edge &amp; safety guards</strong>
+            <p>Samples monitor edges with Auto-PiP follow, black-bar cropping, subtitle and static HUD masks, flashbang protection, and DRM audio fallback.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="faq wrap" id="faq" aria-labelledby="faq-title">
-      <div><h2 id="faq-title">FAQ<span aria-hidden="true">.</span></h2><p>Trial timer, screen sync, pairing, and household licenses.</p></div>
+      <div><h2 id="faq-title">FAQ</h2><p>Supported bulbs, 3-hour trial timer, screen sync, pairing, and household licenses.</p></div>
       <div class="answers">
-        <details><summary>How does the 3-hour free trial count time?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>You get 3 full hours of active light sync on real bulbs across both Music mode and Video &amp; Screen mode, including the 44s Demo Track. Keeping AuraSynk open while paused never eats your clock.</p></details>
-        <details><summary>Does Video &amp; Screen Sync work with YouTube, Netflix, Shorts, or games?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Games, movies, YouTube (with Auto-PiP window follow), and vertical 9:16 Shorts/Reels mirror live colors straight to your bulbs—with automatic black-bar cropping, bottom subtitle guard, gaming static HUD mask, and flashbang protection. If a DRM stream blanks captured frames, AuraSynk switches automatically to cinema audio lighting until normal pixels return.</p></details>
-        <details><summary>How fast is it to connect Smart Life or Tuya bulbs?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Around 30 seconds. Open Smart Life on your phone → Me → Settings → Account and Security → User Code. Paste that code under <strong>Lights → Add light → Quick Smart Life QR (30s)</strong>, scan once, and AuraSynk pulls your keys and Wi-Fi IPs without a Tuya Developer account.</p></details>
-        <details><summary>Do I have to create an account? What leaves my PC?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No sign-up needed. Your audio, screen pixels, and Tuya bulb keys stay on your PC. Only a hashed machine and bulb signature goes out to track your 3-hour trial balance and validate paid keys.</p></details>
-        <details><summary>What is included with Creator Pass, Pro Lifetime, and Guided Setup?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Every paid tier unlocks unlimited Music Sync and Video &amp; Screen Sync across your paired Tuya/Smart Life bulbs with zero monthly fees, plus the included <em>After Hours</em> bonus starter cues for Aura Moments. Creator Pass covers up to 2 household Windows PCs, Pro Lifetime covers up to 3 household Windows PCs with priority tuning updates, and Guided Setup adds a live 1-on-1 onboarding session.</p></details>
-        <details><summary>How does a multi-PC key share bulbs, work offline, or move PCs?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>A multi-PC license covers PCs in the same household, like a desk PC, laptop, and living-room PC. Activated keys keep working for up to 14 days offline (renewing automatically when online), and you can release bound seats anytime at <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">/claim</a> if you switch PCs. Because smart bulbs accept one controller at a time, clicking <strong>Stop sync</strong> on one PC lets another click <strong>Start sync</strong> immediately.</p></details>
-        <details><summary>Why choose this over Philips Hue Sync or SignalRGB?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hue Sync locks you into expensive bridge and HDMI box hardware, and SignalRGB Pro charges $49.99 every year. AuraSynk runs straight over Wi-Fi on affordable Tuya bulbs you probably already own, for a single one-time payment starting at <span data-starting-price>₹299 / $4.99</span>.</p></details>
+        <details><summary>Which smart bulbs work with AuraSynk for room lighting?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>AuraSynk supports <strong>WiZ, WLED, LIFX, Philips Hue, Govee, Yeelight, Nanoleaf, Twinkly, Tapo/Kasa, and Bluetooth</strong> lights via local <strong>Auto Scan</strong> with no QR code needed. It also supports <strong>Tuya (v3.3 to v3.5), Smart Life, Wipro, and Halonix</strong> Wi-Fi RGB and RGBCW smart bulbs on your 2.4&nbsp;GHz home Wi-Fi network over local LAN, with no Philips Hue Bridge or HDMI sync box required.</p></details>
+        <details><summary>How do Free Local Starter and the 3-hour Pro trial work?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><strong>Free Local Starter</strong> lets you run 1&nbsp;bulb in Basic Local Music Sync (Natural &amp; Chill Looks) plus the On-Screen Visualizer offline forever with zero account required. Every Windows&nbsp;PC also gets 3&nbsp;full hours of active <strong>AuraSynk Pro</strong> sync (unlimited bulbs, Video &amp; Screen Sync, all 4 Looks, user-created Moments, and Cloud Choreography), including the 44&nbsp;s Demo Track. Keeping AuraSynk open while paused, pairing bulbs, or running quick test flashes never uses your trial time.</p></details>
+        <details><summary>Does Video &amp; Screen Sync work with YouTube, Netflix, Shorts, or PC games?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. PC games, movies, YouTube (with Auto-PiP window follow), and vertical 9:16 Shorts or Reels mirror live colors straight to your bulbs with black-bar cropping, bottom subtitle guard, gaming static HUD mask, and flashbang protection. If a DRM stream blanks captured frames, AuraSynk switches automatically to cinema audio lighting until normal pixels return.</p></details>
+        <details><summary>Do I need a QR code or cloud login? How does local pairing stay private?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No account or QR code is required. WiZ, WLED, LIFX, Philips Hue, Govee, Yeelight, Nanoleaf, Twinkly, Tapo/Kasa, sACN, and Bluetooth lights pair through local <strong>Auto Scan</strong> with no QR scan. For Tuya, Smart Life, Wipro, and Halonix bulbs, Smart Life QR is optional: scan once locally (30&nbsp;seconds) with automatic private-LAN IP resolution (plus an inline LAN IP box and zero flashing console windows) or pair completely offline via <strong>Manual setup</strong> (Device ID + Local Key + IP). Audio, screen frames, and bulb commands never leave your PC; 1-bulb Basic Music Sync runs offline indefinitely, and one-way hardware hashes are only used to meter the 3-hour Pro trial and validate paid keys.</p></details>
+        <details><summary>Why does SmartScreen prompt on beta .exe downloads, and is a Microsoft Store version coming?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Direct beta builds (<code>AuraSynk-2.2.0-beta-Setup.exe</code> and <code>AuraSynk-Try.exe</code>) are pre-cleared through Microsoft Security Intelligence and ship with published SHA-256 checksums on GitHub Releases. Until our signed <strong>Microsoft Store MSIX</strong> listing finishes review (which installs with no SmartScreen warning), verify the SHA-256 checksum in the <a href="./guide.html#windows">Setup Guide</a> and choose <strong>More info → Run anyway</strong>.</p></details>
+        <details><summary>Why use AuraSynk instead of a free phone-mic mode or DIY script?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Free phone-mic modes pick up room noise and stop working when you wear headphones, while DIY scripts miss screen sync and wash out colors with desaturated white light. AuraSynk reads Windows WASAPI loopback audio (&lt;10&nbsp;ms, headphone-compatible), preserves vivid saturated color without white bleed, and adds automatic screen edge capture with subtitle, static HUD, and flashbang guards.</p></details>
+        <details><summary>What is included in AuraSynk Pro, and how do regional pricing and taxes work?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><strong>AuraSynk Pro</strong> (<span data-price-offer="pro">₹299&nbsp;/&nbsp;$6.99</span> once) is our single one-time lifetime tier covering up to 3&nbsp;household Windows&nbsp;PCs with same-home 3-PC bulb handoff. It unlocks unlimited bulbs, all 4&nbsp;Music Looks, Video &amp; Screen Sync (with black-bar crop, subtitle &amp; HUD masks, flashbang guard, DRM audio fallback, and Pro Video Tuning), Cloud Choreography, unlimited user-created Moments/recipes, and ongoing app updates. Regional pricing is <strong>₹299</strong> (India, incl. GST), <strong>£5.49</strong> (UK, incl. VAT), <strong>€5.99</strong> (EU, incl. VAT), <strong>$3.49</strong> (PPP markets, incl. tax), and <strong>$6.99</strong> (US/Canada excl. tax; Australia/Japan/Singapore incl. tax), all backed by our <a href="./terms.html#refunds">7-day technical refund guarantee</a> across all 14 supported lighting ecosystems.</p></details>
+        <details><summary>How does a multi-PC key share bulbs, work offline, or move PCs?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>AuraSynk Pro covers up to 3&nbsp;PCs in the same household, such as a desk PC, laptop, and living-room PC. Activated Pro keys keep working for up to 14 days offline (renewing automatically when online), 1-bulb Basic Music Sync stays free offline forever, and you can release bound seats anytime at <a href="https://aura-edge-ingest-prod.n-gorai098.workers.dev/claim" target="_blank" rel="noopener">/claim</a> if you switch PCs. Because smart bulbs accept one controller at a time, clicking <strong>Stop sync</strong> on one PC lets another click <strong>Start sync</strong> immediately.</p></details>
+        <details><summary>How does AuraSynk compare to Philips Hue Sync or SignalRGB Pro?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Philips Hue Sync requires proprietary Hue Bridge and Play HDMI Sync Box hardware, and SignalRGB Pro charges $49.99 every year. AuraSynk runs straight over local Wi-Fi on bulbs you already own—free forever for 1-bulb Basic Music Sync, or a single one-time AuraSynk Pro payment of <span data-starting-price>₹299&nbsp;/&nbsp;$6.99</span>.</p></details>
       </div>
     </section>
   </main>
   <footer class="wrap site-footer">
     <a class="brand" href="./" aria-label="AuraSynk home"><img src="./assets/mark.svg" alt="" width="23" height="23">AuraSynk</a>
-    <nav aria-label="Footer"><a href="./guide.html">Setup guide</a><a href="./terms.html">Terms &amp; Privacy</a><a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.2">Releases</a><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Feedback</a><a href="https://github.com/codecheesee/aurasynk-studio">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="./guide.html">Setup Guide</a><a href="./terms.html">Terms &amp; Privacy</a><a href="https://github.com/codecheesee/aurasynk-studio/releases/tag/v2.2.0-beta.2">Releases</a><a href="https://github.com/codecheesee/aurasynk-studio/issues/new?template=trial-feedback.yml">Feedback</a><a href="https://github.com/codecheesee/aurasynk-studio">GitHub</a></nav>
   </footer>
   <dialog id="checkoutStatusDialog" class="checkout-dialog" aria-labelledby="checkoutDialogTitle">
     <div class="checkout-dialog-inner">
@@ -262,5 +513,281 @@
     </div>
   </dialog>
   <script src="./pricing.js" defer></script>
+  <script>
+    (() => {
+      const header = document.getElementById("siteHeader");
+      const toggle = document.getElementById("navToggle");
+      const nav = document.getElementById("primaryNav");
+      if (!header || !toggle || !nav) return;
+
+      const mobileQuery = window.matchMedia("(max-width: 720px)");
+
+      const setOpen = (open, restoreFocus = false) => {
+        const isMobile = mobileQuery.matches;
+        const expanded = isMobile && Boolean(open);
+        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+        nav.dataset.open = expanded ? "true" : "false";
+        if ("inert" in nav) {
+          nav.inert = isMobile ? !expanded : false;
+        }
+        if (!expanded && restoreFocus) {
+          toggle.focus();
+        }
+      };
+
+      setOpen(false);
+
+      toggle.addEventListener("click", () => {
+        const currentlyOpen = toggle.getAttribute("aria-expanded") === "true";
+        setOpen(!currentlyOpen);
+      });
+
+      nav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setOpen(false));
+      });
+
+      document.addEventListener("click", (event) => {
+        if (toggle.getAttribute("aria-expanded") === "true" && !header.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+          setOpen(false, true);
+        }
+      });
+
+      if (typeof mobileQuery.addEventListener === "function") {
+        mobileQuery.addEventListener("change", () => setOpen(false));
+      }
+    })();
+
+    (() => {
+      const theater = document.getElementById("promoTheater");
+      const video = document.getElementById("promoVideo");
+      const centerPlay = document.getElementById("promoCenterPlay");
+      const soundBtn = document.getElementById("promoSoundBtn");
+      const soundLabel = document.getElementById("promoSoundLabel");
+      const playBtn = document.getElementById("promoPlayBtn");
+      const muteBarBtn = document.getElementById("promoMuteBarBtn");
+      const fsBtn = document.getElementById("promoFsBtn");
+      const progress = document.getElementById("promoProgress");
+      const progressFill = document.getElementById("promoProgressFill");
+      const timeEl = document.getElementById("promoTime");
+      if (!theater || !video || !playBtn || !soundBtn || !muteBarBtn || !fsBtn || !progress || !progressFill || !timeEl) return;
+
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let userPaused = false;
+      let isScrubbing = false;
+
+      const formatTime = (sec) => {
+        const s = Number.isFinite(sec) && sec >= 0 ? Math.floor(sec) : 0;
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${m}:${String(rem).padStart(2, "0")}`;
+      };
+
+      const getDuration = () => (Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 32);
+
+      const syncPlayState = () => {
+        const playing = !video.paused && !video.ended;
+        theater.dataset.playing = playing ? "true" : "false";
+        playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+        if (centerPlay) {
+          centerPlay.setAttribute("aria-label", playing ? "Pause product film" : "Play product film");
+        }
+      };
+
+      const syncVolumeState = () => {
+        const muted = video.muted || video.volume === 0;
+        theater.dataset.muted = muted ? "true" : "false";
+        soundBtn.setAttribute("aria-pressed", muted ? "false" : "true");
+        soundBtn.setAttribute("aria-label", muted ? "Turn sound on" : "Mute sound");
+        if (soundLabel) {
+          soundLabel.textContent = muted ? "Sound off · Tap for audio" : "Sound on";
+        }
+        muteBarBtn.setAttribute("aria-pressed", muted ? "false" : "true");
+        muteBarBtn.setAttribute("aria-label", muted ? "Unmute audio" : "Mute audio");
+      };
+
+      const syncTimeState = () => {
+        const duration = getDuration();
+        const current = Math.min(Math.max(video.currentTime || 0, 0), duration);
+        const pct = duration > 0 ? (current / duration) * 100 : 0;
+        progressFill.style.width = `${pct.toFixed(3)}%`;
+        const currentText = formatTime(current);
+        const totalText = formatTime(duration);
+        timeEl.textContent = `${currentText} / ${totalText}`;
+        progress.setAttribute("aria-valuemax", String(Math.round(duration)));
+        progress.setAttribute("aria-valuenow", String(Math.round(current)));
+        progress.setAttribute("aria-valuetext", `${currentText} of ${totalText}`);
+      };
+
+      const syncFullscreenState = () => {
+        const active = document.fullscreenElement === theater || document.fullscreenElement === video;
+        theater.dataset.fullscreen = active ? "true" : "false";
+        fsBtn.setAttribute("aria-pressed", active ? "true" : "false");
+        fsBtn.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
+      };
+
+      const safePlay = () => {
+        const res = video.play();
+        if (res && typeof res.catch === "function") {
+          res.catch(() => {});
+        }
+      };
+
+      const seekToRatio = (ratio) => {
+        const clamped = Math.min(Math.max(ratio, 0), 1);
+        video.currentTime = clamped * getDuration();
+        syncTimeState();
+      };
+
+      const seekFromPointer = (clientX) => {
+        const rect = progress.getBoundingClientRect();
+        if (!rect.width) return;
+        seekToRatio((clientX - rect.left) / rect.width);
+      };
+
+      const togglePlay = () => {
+        if (video.paused) {
+          userPaused = false;
+          safePlay();
+        } else {
+          userPaused = true;
+          video.pause();
+        }
+      };
+
+      video.addEventListener("click", togglePlay);
+
+      playBtn.addEventListener("click", togglePlay);
+      if (centerPlay) {
+        centerPlay.addEventListener("click", () => {
+          const wasPaused = video.paused;
+          togglePlay();
+          if (wasPaused) {
+            playBtn.focus();
+          }
+        });
+      }
+
+      const toggleMute = () => {
+        video.muted = !video.muted;
+        if (!video.muted && video.paused) {
+          userPaused = false;
+          safePlay();
+        }
+      };
+
+      soundBtn.addEventListener("click", toggleMute);
+      muteBarBtn.addEventListener("click", toggleMute);
+
+      fsBtn.addEventListener("click", () => {
+        if (document.fullscreenElement === theater || document.fullscreenElement === video) {
+          if (typeof document.exitFullscreen === "function") {
+            document.exitFullscreen().catch(() => {});
+          }
+          return;
+        }
+        if (typeof theater.requestFullscreen === "function") {
+          theater.requestFullscreen().catch(() => {});
+        } else if (typeof video.webkitEnterFullscreen === "function") {
+          video.webkitEnterFullscreen();
+        }
+      });
+
+      document.addEventListener("fullscreenchange", syncFullscreenState);
+
+      progress.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 && event.pointerType === "mouse") return;
+        isScrubbing = true;
+        if (typeof progress.setPointerCapture === "function") {
+          try {
+            progress.setPointerCapture(event.pointerId);
+          } catch {}
+        }
+        seekFromPointer(event.clientX);
+      });
+
+      progress.addEventListener("pointermove", (event) => {
+        if (!isScrubbing) return;
+        seekFromPointer(event.clientX);
+      });
+
+      const endScrub = () => {
+        isScrubbing = false;
+      };
+      progress.addEventListener("pointerup", endScrub);
+      progress.addEventListener("pointercancel", endScrub);
+
+      progress.addEventListener("keydown", (event) => {
+        const duration = getDuration();
+        if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+          event.preventDefault();
+          video.currentTime = Math.max(0, video.currentTime - 5);
+          syncTimeState();
+        } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+          event.preventDefault();
+          video.currentTime = Math.min(duration, video.currentTime + 5);
+          syncTimeState();
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          video.currentTime = 0;
+          syncTimeState();
+        } else if (event.key === "End") {
+          event.preventDefault();
+          video.currentTime = duration;
+          syncTimeState();
+        }
+      });
+
+      video.addEventListener("play", syncPlayState);
+      video.addEventListener("pause", syncPlayState);
+      video.addEventListener("volumechange", syncVolumeState);
+      video.addEventListener("timeupdate", syncTimeState);
+      video.addEventListener("loadedmetadata", syncTimeState);
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.target !== video) continue;
+              if (entry.intersectionRatio >= 0.45 && !userPaused && !reducedMotionQuery.matches) {
+                safePlay();
+              } else if (entry.intersectionRatio < 0.15 && !video.paused) {
+                video.pause();
+              }
+            }
+          },
+          { threshold: [0.15, 0.45] }
+        );
+        observer.observe(video);
+      }
+
+      syncPlayState();
+      syncVolumeState();
+      syncTimeState();
+      syncFullscreenState();
+    })();
+
+    (() => {
+      const shell = document.querySelector(".compare-shell");
+      const wrap = shell?.querySelector(".compare-wrap");
+      if (!shell || !wrap) return;
+
+      const syncCompareFade = () => {
+        const scrollable = wrap.scrollWidth > wrap.clientWidth + 2;
+        const atEnd = !scrollable || wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4;
+        shell.dataset.scrollable = scrollable ? "true" : "false";
+        shell.dataset.scrolledEnd = atEnd ? "true" : "false";
+      };
+
+      wrap.addEventListener("scroll", syncCompareFade, { passive: true });
+      window.addEventListener("resize", syncCompareFade, { passive: true });
+      syncCompareFade();
+    })();
+  </script>
 </body>
 </html>
