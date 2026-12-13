@@ -69,7 +69,9 @@ async function checkSite(browser, width, height) {
     assert(guideHref && guideHref.endsWith('guide.html'), 'Hero secondary CTA must link to Setup Guide');
 
     assert.equal(await page.locator('#trial-steps .trial-step').count(), 3);
-    assert.equal(await page.locator('#pricing .price-card').count(), 4);
+    assert.equal(await page.locator('#pricing .price-card').count(), 2);
+    assert(await page.locator("#promoVideo").evaluate(video => video.paused), "The product film must wait for the visitor");
+    assert(await page.locator(".proof-image").evaluate(image => image.naturalWidth > 0), "The homepage must show the real app preview");
 
     for (const look of looks) {
       await checkDownload(page, look);
